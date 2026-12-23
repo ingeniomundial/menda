@@ -960,7 +960,7 @@ if (!S.r || typeof S.r !== 'object') S.r = {};
 if (!Array.isArray(S.saved)) S.saved = [];
 if (!S.img || typeof S.img !== 'object') S.img = {};
 /* v2: las portadas se emparejan por titulo exacto; se tiran las guardadas antes. */
-if (!S.v || S.v < 2) { S.img = {}; S.v = 2; try { save(); } catch (e) {} }
+if (!S.v || S.v < 3) { S.img = {}; S.v = 3; try { save(); } catch (e) {} }
 
 const save = () => { try { localStorage.menda2 = JSON.stringify(S); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
