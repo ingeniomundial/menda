@@ -1511,12 +1511,17 @@ function render() {
 
   if (view === 'Conexiones') {
     h = '<h2>Conexiones</h2><p role="status">' + esc(note) + '</p>' +
-      '<p>Dirección de retorno para Spotify: ' + esc(location.origin + location.pathname) + '</p>' +
-      '<h2>Letterboxd</h2><p>Sube el archivo ratings.csv de tu exportación (máximo 2 MB). Con la clave de TMDB se añaden tus películas; sin ella, solo cuentan las del catálogo. <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener noreferrer">Descargar tu exportación</a></p>' +
-      field('tmdb', 'Clave API de TMDB') + '<p class="hint">Las claves se quedan en este navegador. <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Sacar una clave de TMDB</a></p>' +
+      '<h2>Letterboxd</h2>' +
+      '<label class="field">Tu usuario de Letterboxd<br><input id="lbu" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tu usuario" value="' + esc(S.keys.lb || '') + '"></label>' +
+      '<button data-lb>Importar Letterboxd</button>' +
+      '<p class="hint">O sube el ratings.csv de tu <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener noreferrer">exportación</a>.</p>' +
       '<input type="file" id="csv" accept=".csv,text/csv">' +
-      '<h2>Spotify</h2>' + field('sp', 'Client ID') + '<button data-sp>Conectar Spotify</button>' +
-      '<h2>YouTube</h2>' + field('yt', 'Client ID de Google (OAuth web)') + '<button data-yt>Conectar YouTube</button>' +
+      '<h2>Spotify</h2>' +
+      '<label class="field">Enlace de una playlist pública (tu Top del año sirve)<br><input id="spu" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…" value="' + esc(S.keys.spl || '') + '"></label>' +
+      '<button data-sp>Importar Spotify</button>' +
+      '<h2>YouTube</h2>' +
+      '<label class="field">Enlace de tu canal o de una playlist pública<br><input id="ytu" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.youtube.com/@tuusuario" value="' + esc(S.keys.ytl || '') + '"></label>' +
+      '<button data-yt>Importar YouTube</button>' +
       '<h2>Tus datos</h2><button data-off>Borrar lo importado</button>';
   }
 
@@ -1526,7 +1531,16 @@ function render() {
 }
 
 /* ---------- importadores ---------- */
-const MAP = [[/indie|alternative|sad|emo|shoegaze/,'melancolía'],[/hip hop|rap|punk|polít|politi|news|noticias/,'política'],[/jazz|classical|ambient|lofi|relax/,'calma'],[/flamenco|folk|tradici/,'tradición'],[/psych|space|science|ciencia/,'asombro'],[/experimental|art /,'poco convencional'],[/electro|techno|tech|tecnolog/,'tecnología'],[/comedy|comedia|humor/,'humor negro'],[/crime|crimen|misterio/,'crimen'],[/document|investig|history|historia/,'investigación'],[/philosoph|filosof/,'filosofía']];
+const FILM_TABLE = [[/indie|alternative|sad|emo|shoegaze/,'melancolía'],[/hip hop|rap|punk|polít|politi|news|noticias/,'política'],[/jazz|classical|ambient|lofi|relax/,'calma'],[/flamenco|folk|tradici/,'tradición'],[/psych|space|science|ciencia/,'asombro'],[/experimental|art /,'poco convencional'],[/electro|techno|tech|tecnolog/,'tecnología'],[/comedy|comedia|humor/,'humor negro'],[/crime|crimen|misterio/,'crimen'],[/document|investig|history|historia/,'investigación'],[/philosoph|filosof/,'filosofía']];
+
+const MUSIC_TABLE = [[/hip-hop|hip hop|rap\b|trap|drill/,'clase social'],[/latin|reggaeton|urbano|bachata|salsa|cumbia/,'arte'],[/flamenco|rumba/,'tradición'],[/alternative|indie|shoegaze|emo\b/,'melancolía'],[/rock|metal|punk/,'arte'],[/electronic|dance|techno|house|edm|ambient/,'tecnología'],[/jazz|blues|soul|funk/,'calma'],[/classical|orchestral|opera/,'calma'],[/folk|country|singer|songwriter|acoustic/,'tradición'],[/pop\b|pop /,'intimidad'],[/r&b|rnb/,'intimidad'],[/soundtrack|score/,'arte']];
+const tagsFrom = (texts, table, def) => {
+  const blob = texts.join(' ').toLowerCase(); const out = [];
+  for (const [r, g] of table) if (r.test(blob) && !out.includes(g)) out.push(g);
+  if (!out.length) def.forEach(g => out.push(g));
+  return out.slice(0, 4);
+};
+const norm = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 function signal(name, texts) {
   const s = {};
@@ -1541,42 +1555,147 @@ function signal(name, texts) {
   view = 'Conexiones'; save(); render();
 }
 
-const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-async function spotify() {
-  if (!S.keys.sp) return fail('Falta el Client ID de Spotify.');
-  const v = b64(crypto.getRandomValues(new Uint8Array(48)));
-  sessionStorage.v = v;
-  location = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
-    client_id: S.keys.sp, response_type: 'code', redirect_uri: location.origin + location.pathname,
-    scope: 'user-top-read', code_challenge_method: 'S256',
-    code_challenge: b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))
-  });
-}
-async function spotifyBack() {
-  const code = new URLSearchParams(location.search).get('code');
-  if (!code || !sessionStorage.v) return;
-  history.replaceState(null, '', location.pathname);
-  try {
-    const t = await J('https://accounts.spotify.com/api/token', {method: 'POST', body: new URLSearchParams({
-      client_id: S.keys.sp, grant_type: 'authorization_code', code,
-      redirect_uri: location.origin + location.pathname, code_verifier: sessionStorage.v
-    })});
-    const d = await J('https://api.spotify.com/v1/me/top/artists?limit=50', {headers: {Authorization: 'Bearer ' + t.access_token}});
-    signal('Spotify', (d.items || []).map(a => (a.genres || []).join(' ') + ' '));
-  } catch (e) { fail('Spotify ha rechazado la conexión (' + e.message + '). Revisa que tu usuario esté autorizado en la app.'); }
-}
-function youtube() {
-  if (!S.keys.yt || !window.google) return fail('Falta el Client ID de Google o no ha cargado su script.');
-  google.accounts.oauth2.initTokenClient({
-    client_id: S.keys.yt, scope: 'https://www.googleapis.com/auth/youtube.readonly',
-    callback: async t => {
+/* ---------- leer fuera de casa: sin pedirle a nadie que cree una app ---------- */
+const PROXIES = [
+  u => 'https://api.allorigins.win/raw?url=' + E(u),
+  u => 'https://cors.eu.org/' + u,
+  u => 'https://proxy.corsfix.com/?' + u
+];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function fetchText(url) {
+  for (const p of PROXIES) {
+    for (let i = 0; i < 2; i++) {
       try {
-        const d = await J('https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=50', {headers: {Authorization: 'Bearer ' + t.access_token}});
-        signal('YouTube', (d.items || []).map(i => i.snippet.title + ' ' + (i.snippet.description || '')));
-      } catch (e) { fail('YouTube ha dado error ' + e.message); }
+        const r = await fetch(p(url), {cache: 'no-store'});
+        if (r.ok) {
+          const t = await r.text();
+          if (t && t.length > 120 && !/^\s*<(!doctype|html)/i.test(t)) return t;
+        }
+      } catch (e) {}
+      await wait(500);
     }
-  }).requestAccessToken();
+  }
+  throw Error('no he podido llegar');
 }
+function progress(msg) {
+  note = msg; const st = document.querySelector('[role=status]'); if (st) st.textContent = msg;
+}
+/* elige la valoracion a partir de la nota (0,5 a 5) */
+const ratingOf = r => r >= 4.5 ? 'love' : r >= 3.5 ? 'like' : r >= 2.5 ? 'seen' : 'no';
+
+async function importLetterboxd(user) {
+  const u = String(user || '').trim().replace(/^@/, '').replace(/\/+$/, '').split('/').pop();
+  if (!u) return fail('Escribe tu usuario de Letterboxd.');
+  S.keys.lb = u; save();
+  progress('Leyendo Letterboxd…');
+  let txt;
+  try { txt = await fetchText('https://letterboxd.com/' + encodeURIComponent(u) + '/rss/'); }
+  catch (e) { return fail('No he podido leer Letterboxd para «' + u + '». Revisa el usuario o sube tu ratings.csv.'); }
+  const doc = new DOMParser().parseFromString(txt, 'text/xml');
+  const items = Array.from(doc.getElementsByTagName('item'));
+  if (!items.length) return fail('Letterboxd no ha devuelto entradas para «' + u + '».');
+  let done = 0, seen = 0;
+  const miss = [];
+  for (const it of items) {
+    const pick = tag => {
+      const n = it.getElementsByTagNameNS('*', tag)[0];
+      return n ? n.textContent.trim() : '';
+    };
+    const title = pick('filmTitle'), year = parseInt(pick('filmYear'), 10);
+    const r = parseFloat(pick('memberRating')), like = pick('memberLike') === 'Yes';
+    if (!title) continue;
+    seen++;
+    const x = all().find(m => m.k === 'F' && norm(m.t) === norm(title) && (!year || m.y === year));
+    if (!x) { miss.push(title); continue; }
+    S.r[x.id] = like ? 'love' : (isFinite(r) ? ratingOf(r) : 'like');
+    done++;
+  }
+  S.sig.Letterboxd = {intimidad: 1, identidad: 1};
+  save();
+  note = 'Letterboxd (' + u + '): ' + seen + ' películas leídas, ' + done + ' valoradas en el catálogo' +
+    (miss.length ? '. ' + miss.length + ' no están en el catálogo todavía (p. ej. ' + esc(miss.slice(0, 3).join(', ')) + ').' : '.');
+  view = 'Conexiones'; render();
+}
+
+async function importSpotify(link) {
+  const m = String(link || '').match(/(?:playlist|album|track)[\/:]([A-Za-z0-9]{16,})/);
+  if (!m) return fail('Pega el enlace de una playlist pública de Spotify.');
+  S.keys.spl = link; save();
+  progress('Leyendo la playlist…');
+  let html;
+  try { html = await fetchText('https://open.spotify.com/embed/playlist/' + m[1]); }
+  catch (e) { return fail('No he podido abrir esa playlist. Comprueba que es pública.'); }
+  const nd = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  let list = [];
+  if (nd) {
+    try {
+      const data = JSON.parse(nd[1]);
+      const ent = data.props.pageProps.state.data.entity;
+      list = (ent.trackList || []).map(t => ({title: t.title, artists: String(t.subtitle || '').split(',').map(x => x.trim()).filter(Boolean)}));
+    } catch (e) {}
+  }
+  if (!list.length) {
+    const re = /"title":"([^"]{2,80})","subtitle":"([^"]{2,80})"/g;
+    let mm; while ((mm = re.exec(html))) list.push({title: mm[1], artists: mm[2].split(',').map(x => x.trim())});
+  }
+  if (!list.length) return fail('Esa playlist no tiene canciones que pueda leer.');
+  const artists = [...new Set(list.flatMap(t => t.artists))].slice(0, 40);
+  progress('Playlist leída: ' + list.length + ' canciones, ' + artists.length + ' artistas. Buscando su estilo…');
+  const counts = {};
+  for (const a of artists) {
+    try {
+      const d = await J('https://itunes.apple.com/search?term=' + E(a) + '&entity=musicArtist&limit=1');
+      const g = d.results && d.results[0] && d.results[0].primaryGenreName;
+      if (g) { const tags = tagsFrom([g], MUSIC_TABLE, []); tags.forEach(t => counts[t] = (counts[t] || 0) + 1); }
+    } catch (e) {}
+    await wait(180);
+  }
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  S.sig.Spotify = {};
+  const mx = Math.max(1, ...top.map(t => t[1]));
+  top.forEach(([g, n]) => { S.sig.Spotify[g] = +(3 * n / mx).toFixed(1); });
+  save();
+  note = 'Spotify: ' + list.length + ' canciones, ' + artists.length + ' artistas. Estilos que más pesan: ' +
+    (top.length ? top.slice(0, 4).map(t => esc(t[0])).join(', ') : 'sin datos') + '.';
+  view = 'Conexiones'; render();
+}
+
+async function importYouTube(link) {
+  const raw = String(link || '').trim();
+  let feed = '';
+  const pl = raw.match(/[?&]list=([A-Za-z0-9_-]{10,})/);
+  const ch = raw.match(/channel\/(UC[A-Za-z0-9_-]{10,})/);
+  const handle = raw.match(/@([A-Za-z0-9._-]{2,})/);
+  if (pl) feed = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + pl[1];
+  else if (ch) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + ch[1];
+  else if (handle) {
+    try {
+      const page = await fetchText('https://www.youtube.com/@' + handle[1]);
+      const id = page.match(/"channelId":"(UC[A-Za-z0-9_-]{10,})"/) || page.match(/channel_id=(UC[A-Za-z0-9_-]{10,})/);
+      if (id) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id[1];
+    } catch (e) {}
+  }
+  if (!feed) return fail('Pega el enlace de tu canal (@tuusuario) o de una playlist pública.');
+  S.keys.ytl = raw; save();
+  progress('Leyendo YouTube…');
+  let txt;
+  try { txt = await fetchText(feed); }
+  catch (e) { return fail('No he podido leer ese canal o playlist. Comprueba que es público.'); }
+  const doc = new DOMParser().parseFromString(txt, 'text/xml');
+  const titles = Array.from(doc.getElementsByTagName('title')).map(t => t.textContent).filter(Boolean).slice(1);
+  if (!titles.length) return fail('Ese canal no tiene vídeos públicos que pueda leer.');
+  const counts = {};
+  titles.forEach(t => tagsFrom([t], FILM_TABLE, []).forEach(g => counts[g] = (counts[g] || 0) + 1));
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  S.sig.YouTube = {};
+  const mx = Math.max(1, ...top.map(t => t[1]));
+  top.forEach(([g, n]) => { S.sig.YouTube[g] = +(3 * n / mx).toFixed(1); });
+  save();
+  note = 'YouTube: ' + titles.length + ' vídeos leídos. Temas que más pesan: ' +
+    (top.length ? top.map(t => esc(t[0])).join(', ') : 'sin datos') + '.';
+  view = 'Conexiones'; render();
+}
+
 function fail(m) { note = String(m); view = 'Conexiones'; render(); }
 
 /* ---------- CSV de Letterboxd: validado antes de tocar nada ---------- */
@@ -1654,8 +1773,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if ('sp' in d) return spotify();
-  if ('yt' in d) return youtube();
+  if ('lb' in d) { const v = (document.getElementById('lbu') || {}).value || S.keys.lb; return importLetterboxd(v); }
+  if ('sp' in d) { const v = (document.getElementById('spu') || {}).value || S.keys.spl; return importSpotify(v); }
+  if ('yt' in d) { const v = (document.getElementById('ytu') || {}).value || S.keys.ytl; return importYouTube(v); }
   if ('v' in d) { view = d.v; S.page = 0; }
   if ('k' in d) { S.k = d.k; S.page = 0; }
   if ('more' in d) S.page = (S.page || 0) + 1;
