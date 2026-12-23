@@ -1559,7 +1559,8 @@ const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : 0;
 const ranked = (kind, p) => ofKind(kind).filter(x => !(x.id in S.r)).sort((a, b) => ((score(b, p) + fresh(b, kind)) - (score(a, p) + fresh(a, kind))) || (b.y - a.y));
 const why = (x, p) => {
   const t = x.g.filter(g => p[g] > 0).sort((a, b) => p[b] - p[a]).slice(0, 2);
-  return t.length ? 'Porque tiras hacia ' + esc(t.join(' y ')) + '.' : 'Un punto de partida: aún no sé si va contigo.';
+  if (!t.length) return '';
+  return 'Porque tiras hacia ' + esc(t.join(' y ')) + '.';
 };
 
 /* ---------- portadas (con caché y sin inundar las APIs) ---------- */
@@ -1700,7 +1701,7 @@ function fitArts() {
   });
 }
 const ACTIONS = [['love','Me encanta'],['like','Me gusta'],['no','No me interesa'],['seen','Ya lo conozco'],['hide','Menos así'],['save','']];
-const card = (x, p) => '<article>' + art(x) + '<div class="info"><span class="tag">' + esc(kindName(x.k)) + '</span><b>' + esc(x.t) + '</b><br><small>' + (x.a ? esc(x.a) + ' · ' : '') + x.y + '</small><p>' + why(x, p) + '</p><div class="acts">' +
+const card = (x, p) => '<article>' + art(x) + '<div class="info"><span class="tag">' + esc(kindName(x.k)) + '</span><b>' + esc(x.t) + '</b><br><small>' + (x.a ? esc(x.a) + ' · ' : '') + x.y + '</small>' + (why(x, p) ? '<p>' + why(x, p) + '</p>' : '') + '<div class="acts">' +
   ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + (a === 'save' ? (S.saved.includes(x.id) ? 'Quitar' : 'Guardar') : n) + '</button>').join('') +
   '</div></div></article>';
 const grid = (l, p) => l.length ? '<div class="grid">' + l.map(x => card(x, p)).join('') + '</div>' : '<p>Aquí no hay nada todavía.</p>';
@@ -2066,6 +2067,7 @@ document.addEventListener('click', e => {
   if (d.duel) {
     if (d.duel === 'no') { S.duel++; pick = null; }
     else pick = (+d.duel === pick) ? pick : +d.duel;
+    if (pick != null) setTimeout(() => { const el = document.querySelector('.duel button.sel'); if (el) el.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 60);
   }
   if (d.adj) S.adj[d.adj] = (+S.adj[d.adj] || 0) + (+d.d);
   if ('off' in d) {
