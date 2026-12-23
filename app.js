@@ -1569,14 +1569,14 @@ async function once(url, ms) {
   try { return await fetch(url, {signal: c.signal}); }
   finally { clearTimeout(t); }
 }
-async function fetchText(url) {
+async function fetchText(url, allowHtml) {
   for (let round = 0; round < 2; round++) {
     for (const p of PROXIES) {
       try {
         const r = await once(p(url), round === 0 ? 22000 : 12000);
         if (!r.ok) continue;
         const t = await r.text();
-        if (t && t.length > 120 && !/^\s*<(!doctype|html)/i.test(t)) return t;
+        if (t && t.length > 120 && (allowHtml || !/^\s*<(!doctype|html)/i.test(t))) return t;
       } catch (e) {}
       await wait(400);
     }
@@ -1595,12 +1595,21 @@ async function importLetterboxd(user) {
   if (!u) return fail('Escribe tu usuario de Letterboxd.');
   S.keys.lb = u; save();
   progress('Leyendo Letterboxd…');
-  let txt;
-  try { txt = await fetchText('https://letterboxd.com/' + encodeURIComponent(u) + '/rss/'); }
-  catch (e) { return fail('No he podido leer Letterboxd para «' + u + '». Revisa el usuario o sube tu ratings.csv.'); }
-  const doc = new DOMParser().parseFromString(txt, 'text/xml');
-  const items = Array.from(doc.getElementsByTagName('item'));
-  if (!items.length) return fail('Letterboxd no ha devuelto entradas para «' + u + '».');
+  const feeds = ['/rss/', '/films/rss/', '/films/diary/rss/'];
+  let items = [];
+  let ok = false;
+  for (const f of feeds) {
+    try {
+      const txt = await fetchText('https://letterboxd.com/' + encodeURIComponent(u) + f);
+      const doc = new DOMParser().parseFromString(txt, 'text/xml');
+      const got = Array.from(doc.getElementsByTagName('item'));
+      if (got.length) { ok = true; items = items.concat(got); }
+    } catch (e) {}
+    if (items.length >= 60) break;
+  }
+  if (!ok) return fail('No he podido leer Letterboxd para «' + u + '». Revisa el usuario o sube tu ratings.csv.');
+  const seenIds = new Set();
+  items = items.filter(it => { const g = it.getElementsByTagName('guid')[0]; const k = g ? g.textContent : Math.random(); if (seenIds.has(k)) return false; seenIds.add(k); return true; });
   let done = 0, seen = 0;
   const miss = [];
   for (const it of items) {
@@ -1620,7 +1629,7 @@ async function importLetterboxd(user) {
   S.sig.Letterboxd = {intimidad: 1, identidad: 1};
   save();
   note = 'Letterboxd (' + u + '): ' + seen + ' películas leídas, ' + done + ' valoradas en el catálogo' +
-    (miss.length ? '. ' + miss.length + ' no están en el catálogo todavía (p. ej. ' + esc(miss.slice(0, 3).join(', ')) + ').' : '.');
+    (miss.length ? '. ' + miss.length + ' no están en el catálogo todavía (p. ej. ' + miss.slice(0, 3).join(', ') + ').' : '.');
   view = 'Conexiones'; render();
 }
 
@@ -1630,7 +1639,7 @@ async function importSpotify(link) {
   S.keys.spl = link; save();
   progress('Leyendo la playlist…');
   let html;
-  try { html = await fetchText('https://open.spotify.com/embed/playlist/' + m[1]); }
+  try { html = await fetchText('https://open.spotify.com/embed/playlist/' + m[1], true); }
   catch (e) { return fail('No he podido abrir esa playlist. Comprueba que es pública.'); }
   const nd = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   let list = [];
