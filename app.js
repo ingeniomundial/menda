@@ -35,17 +35,56 @@ B|Bullshit Jobs|2018|trabajo,clase social,sátira,conducta humana
 P|Serial|2014|investigación,crimen,misterio
 P|Radiolab|2002|asombro,investigación,filosofía
 P|Search Engine|2023|tecnología,investigación,conducta humana
+F|El espíritu de la colmena|1973|familia,fantasía,misterio
 F|Cría cuervos|1976|familia,intimidad,política
+F|Amanece, que no es poco|1989|humor negro,poco convencional,sátira
+F|Mujeres al borde de un ataque de nervios|1988|humor negro,sátira,intimidad
+F|Todo sobre mi madre|1999|familia,intimidad,identidad
+F|Hable con ella|2002|intimidad,identidad,misterio
+F|La mala educación|2004|identidad,misterio,crimen
 F|Volver|2006|familia,intimidad,crimen
+F|El laberinto del fauno|2006|fantasía,tensión,familia
+F|Celda 211|2009|tensión,política,crimen
+F|El reino|2018|política,crimen,tensión
+F|Magical Girl|2014|tensión,crimen,poco convencional
+F|Verano 1993|2017|familia,intimidad,melancolía
+F|Alcarràs|2022|familia,trabajo,tradición
+F|As bestas|2022|tensión,tradición,crimen
+F|Ocho apellidos vascos|2014|humor negro,sátira,tradición
+F|El día de la bestia|1995|humor negro,poco convencional,tensión
 F|La comunidad|2000|humor negro,sátira,crimen
+F|Los santos inocentes|1984|clase social,tradición,tensión
 F|El verdugo|1963|humor negro,clase social,sátira
+F|Bienvenido, Mister Marshall|1953|sátira,tradición,clase social
 F|Viridiana|1961|sátira,filosofía,tradición
+F|El ángel exterminador|1962|poco convencional,sátira,filosofía
 F|Los olvidados|1950|clase social,crimen,tensión
 F|Y tu mamá también|2001|intimidad,identidad,clase social
+F|El secreto de sus ojos|2009|crimen,investigación,intimidad
+F|Relatos salvajes|2014|humor negro,tensión,sátira
+F|Nueve reinas|2000|crimen,humor negro,tensión
+F|La historia oficial|1985|política,clase social,investigación
 F|Amores perros|2000|crimen,tensión,clase social
+F|Mar adentro|2004|intimidad,filosofía,familia
 F|Biutiful|2010|clase social,melancolía,intimidad
+F|Dolor y gloria|2019|identidad,intimidad,arte
+F|Madres paralelas|2021|familia,política,intimidad
+F|La isla mínima|2014|crimen,política,misterio
+F|Tarde para la ira|2016|crimen,tensión,clase social
+F|Que Dios nos perdone|2016|crimen,tensión,conducta humana
+F|Abre los ojos|1997|identidad,misterio,tecnología
+F|Los amantes del círculo polar|1998|intimidad,melancolía,misterio
 F|El bola|2000|clase social,familia,tensión
+F|Te doy mis ojos|2003|intimidad,tensión,clase social
+F|Azuloscurocasinegro|2006|familia,clase social,intimidad
+F|La trinchera infinita|2019|política,familia,tensión
+F|Mientras dure la guerra|2019|política,tradición,tensión
+F|El método|2005|trabajo,tensión,sátira
+F|Balada triste de trompeta|2010|poco convencional,humor negro,tensión
+F|Grupo 7|2012|crimen,tensión,política
+F|No habrá paz para los malvados|2011|crimen,tensión,política
 F|El desconocido|2015|tensión,crimen,familia
+F|Cinco metros cuadrados|2011|clase social,intimidad,tensión
 F|The Godfather|1972|familia,crimen,tradición
 F|The Godfather Part II|1974|familia,crimen,identidad
 F|Apocalypse Now|1979|tensión,política,obsesión
@@ -55,7 +94,9 @@ F|Goodfellas|1990|crimen,clase social,obsesión
 F|2001: A Space Odyssey|1968|tecnología,asombro,filosofía
 F|A Clockwork Orange|1971|política,poco convencional,conducta humana
 F|Barry Lyndon|1975|clase social,sátira,tradición
+F|The Shining|1980|tensión,misterio,familia
 F|Eyes Wide Shut|1999|intimidad,misterio,obsesión
+F|Chinatown|1974|crimen,misterio,política
 F|Rear Window|1954|tensión,misterio,medios
 F|North by Northwest|1959|tensión,misterio,humor negro
 F|Citizen Kane|1941|medios,obsesión,identidad
@@ -66,11 +107,16 @@ F|To Kill a Mockingbird|1962|clase social,conducta humana,familia
 F|Once Upon a Time in the West|1968|tensión,tradición,asombro
 F|The Good, the Bad and the Ugly|1966|tensión,humor negro,tradición
 F|Blade Runner|1982|tecnología,identidad,melancolía
+F|Alien|1979|tensión,asombro,misterio
 F|Mad Max: Fury Road|2015|tensión,asombro,política
 F|Die Hard|1988|tensión,humor negro
+F|Heat|1995|crimen,obsesión,tensión
+F|Se7en|1995|crimen,misterio,tensión
 F|Fight Club|1999|alienación,identidad,sátira
 F|The Matrix|1999|tecnología,identidad,filosofía
+F|Memento|2000|misterio,poco convencional,identidad
 F|Inception|2010|misterio,tecnología,asombro
+F|Interstellar|2014|asombro,tecnología,familia
 F|Pulp Fiction|1994|crimen,humor negro,poco convencional
 F|Reservoir Dogs|1992|crimen,tensión,humor negro
 F|Jackie Brown|1997|crimen,humor negro,identidad
@@ -91,9 +137,12 @@ F|Blue Velvet|1986|misterio,poco convencional,tensión
 F|Eraserhead|1977|poco convencional,tensión,alienación
 F|In the Mood for Love|2000|intimidad,melancolía,arte
 F|Chungking Express|1994|intimidad,melancolía,poco convencional
+F|Fallen Angels|1995|alienación,intimidad,poco convencional
+F|Oldboy|2003|tensión,crimen,poco convencional
 F|Memories of Murder|2003|crimen,investigación,tensión
 F|The Handmaiden|2016|intimidad,identidad,misterio
 F|Decision to Leave|2022|misterio,intimidad,crimen
+F|Poetry|2010|arte,familia,melancolía
 F|Secret Sunshine|2007|melancolía,familia,filosofía
 F|Still Walking|2008|familia,tradición,melancolía
 F|Drive My Car|2021|intimidad,arte,melancolía
@@ -123,12 +172,14 @@ F|Playtime|1967|poco convencional,sátira,arte
 F|Mon Oncle|1958|humor negro,sátira,tradición
 F|The Discreet Charm of the Bourgeoisie|1972|sátira,poco convencional,clase social
 F|Belle de Jour|1967|intimidad,identidad,poco convencional
+F|Le Fabuleux Destin d'Amélie Poulain|2001|intimidad,asombro,fantasía
 F|The Intouchables|2011|humor negro,clase social,intimidad
 F|La Haine|1995|clase social,política,tensión
 F|Portrait of a Lady on Fire|2019|intimidad,arte,identidad
 F|Titane|2021|poco convencional,tensión,identidad
 F|Enter the Void|2009|poco convencional,asombro,alienación
 F|The City of Lost Children|1995|fantasía,poco convencional,misterio
+F|Delicatessen|1991|humor negro,fantasía,sátira
 F|Au Revoir les Enfants|1987|familia,política,intimidad
 F|The Piano Teacher|2001|intimidad,obsesión,arte
 F|Blue Is the Warmest Colour|2013|intimidad,identidad,melancolía
@@ -151,6 +202,7 @@ F|A Special Day|1977|intimidad,política,familia
 F|Nosferatu|1922|tensión,fantasía,misterio
 F|The Cabinet of Dr. Caligari|1920|poco convencional,misterio,fantasía
 F|Wings of Desire|1987|filosofía,melancolía,intimidad
+F|Paris, Texas|1984|melancolía,alienación,intimidad
 F|Aguirre, the Wrath of God|1972|obsesión,asombro,tensión
 F|Fitzcarraldo|1982|obsesión,arte,asombro
 F|The Lives of Others|2006|política,tensión,conducta humana
@@ -158,6 +210,7 @@ F|Good Bye, Lenin!|2003|humor negro,política,familia
 F|Run Lola Run|1998|tensión,poco convencional,tecnología
 F|The White Ribbon|2009|política,tradición,misterio
 F|Another Round|2020|trabajo,intimidad,humor negro
+F|Festen|1998|familia,tensión,poco convencional
 F|The Seventh Seal|1957|filosofía,tradición,misterio
 F|Scenes from a Marriage|1973|intimidad,familia,tensión
 F|Cries and Whispers|1972|intimidad,familia,arte
