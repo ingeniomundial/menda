@@ -21,20 +21,20 @@ D|The Act of Killing|2012|investigación,poco convencional,conducta humana,polí
 D|Man on Wire|2008|obsesión,asombro,tensión
 D|The Thin Blue Line|1988|investigación,crimen,poco convencional
 D|HyperNormalisation|2016|política,medios,filosofía
-M|:OK Computer|1997|alienación,tecnología,melancolía|Radiohead
-M|:To Pimp a Butterfly|2015|clase social,política,identidad|Kendrick Lamar
-M|:EL MAL QUERER|2018|intimidad,identidad,arte,tradición|ROSALÍA
+M|OK Computer|1997|alienación,tecnología,melancolía|Radiohead
+M|To Pimp a Butterfly|2015|clase social,política,identidad|Kendrick Lamar
+M|EL MAL QUERER|2018|intimidad,identidad,arte,tradición|ROSALÍA
 M|Currents Tame Impala|2015|identidad,melancolía,asombro
-M|:Kind of Blue|1959|calma,arte,asombro|Miles Davis
+M|Kind of Blue|1959|calma,arte,asombro|Miles Davis
 B|The Stranger|1942|filosofía,alienación,crimen
 B|In Cold Blood|1966|investigación,crimen,conducta humana
 B|Nineteen Eighty-Four|1949|política,tecnología,medios,tensión
 B|Ficciones|1944|poco convencional,filosofía,misterio,asombro
 B|Never Let Me Go|2005|melancolía,identidad,tecnología,intimidad
 B|Bullshit Jobs|2018|trabajo,clase social,sátira,conducta humana
-P|:Serial|2014|investigación,crimen,misterio|Serial Productions & The New York Times
-P|:Radiolab|2002|asombro,investigación,filosofía|WNYC Studios
-P|:Search Engine|2023|tecnología,investigación,conducta humana|PJ Vogt
+P|Serial|2014|investigación,crimen,misterio|Serial Productions & The New York Times
+P|Radiolab|2002|asombro,investigación,filosofía|WNYC Studios
+P|Search Engine|2023|tecnología,investigación,conducta humana|PJ Vogt
 F|El espíritu de la colmena|1973|familia,fantasía,misterio
 F|Cría cuervos|1976|familia,intimidad,política
 F|Amanece, que no es poco|1989|humor negro,poco convencional,sátira
@@ -436,129 +436,129 @@ D|Somebody Feed Phil|2018|calma,asombro,tradición
 D|Anthony Bourdain: Parts Unknown|2013|tradición,investigación,conducta humana
 D|Free Solo|2018|obsesión,asombro,tensión
 M|The Dark Side of the Moon Pink Floyd|1973|alienación,asombro,melancolía
-M|:Wish You Were Here|1975|melancolía,alienación,arte|Pink Floyd
-M|:The Wall|1979|alienación,arte,política|Pink Floyd
+M|Wish You Were Here|1975|melancolía,alienación,arte|Pink Floyd
+M|The Wall|1979|alienación,arte,política|Pink Floyd
 M|Abbey Road The Beatles|1969|arte,calma,tradición
-M|:Sgt. Pepper's Lonely Hearts Club Band|1967|poco convencional,arte,asombro|The Beatles
-M|:Highway 61 Revisited|1965|poco convencional,política,arte|Bob Dylan
-M|:Blood On the Tracks|1975|melancolía,intimidad,identidad|Bob Dylan
-M|:What's Going On|1971|política,clase social,arte|Marvin Gaye
-M|:Innervisions|1973|arte,identidad,asombro|Stevie Wonder
-M|:Songs In The Key Of Life|1976|arte,asombro,familia|Stevie Wonder
-M|:A Love Supreme|1965|arte,filosofía,asombro|John Coltrane
+M|Sgt. Pepper's Lonely Hearts Club Band|1967|poco convencional,arte,asombro|The Beatles
+M|Highway 61 Revisited|1965|poco convencional,política,arte|Bob Dylan
+M|Blood On the Tracks|1975|melancolía,intimidad,identidad|Bob Dylan
+M|What's Going On|1971|política,clase social,arte|Marvin Gaye
+M|Innervisions|1973|arte,identidad,asombro|Stevie Wonder
+M|Songs In The Key Of Life|1976|arte,asombro,familia|Stevie Wonder
+M|A Love Supreme|1965|arte,filosofía,asombro|John Coltrane
 M|Giant Steps John Coltrane|1960|arte,tensión,asombro
-M|:Bitches Brew|1970|poco convencional,arte,tensión|Miles Davis
-M|:In a Silent Way|1969|calma,arte,asombro|Miles Davis
+M|Bitches Brew|1970|poco convencional,arte,tensión|Miles Davis
+M|In a Silent Way|1969|calma,arte,asombro|Miles Davis
 M|The Köln Concert Keith Jarrett|1975|calma,arte,intimidad
-M|:Head Hunters|1973|arte,asombro,calma|Herbie Hancock
-M|:The Black Saint and the Sinner Lady|1963|arte,tensión,filosofía|Charles Mingus
-M|:Astral Weeks|1968|melancolía,asombro,intimidad|Van Morrison
+M|Head Hunters|1973|arte,asombro,calma|Herbie Hancock
+M|The Black Saint and the Sinner Lady|1963|arte,tensión,filosofía|Charles Mingus
+M|Astral Weeks|1968|melancolía,asombro,intimidad|Van Morrison
 M|Sunday at the Village Vanguard Bill Evans|1961|calma,arte,intimidad
-M|:Such Sweet Thunder|1957|arte,tradición,humor negro|Duke Ellington
-M|:Pastel Blues|1965|melancolía,intimidad,tradición|Nina Simone
+M|Such Sweet Thunder|1957|arte,tradición,humor negro|Duke Ellington
+M|Pastel Blues|1965|melancolía,intimidad,tradición|Nina Simone
 M|Otis Blue Otis Redding|1965|intimidad,arte,tradición
-M|:I Never Loved a Man the Way I Love You|1967|intimidad,arte,identidad|Aretha Franklin
+M|I Never Loved a Man the Way I Love You|1967|intimidad,arte,identidad|Aretha Franklin
 M|London Calling The Clash|1979|política,tensión,clase social
 M|Never Mind the Bollocks, Here's the Sex Pistols Sex Pistols|1977|tensión,sátira,política
 M|Unknown Pleasures Joy Division|1979|alienación,melancolía,tensión
-M|:The Queen Is Dead|1986|humor negro,melancolía,sátira|The Smiths
-M|:Hatful of Hollow|1984|melancolía,intimidad,humor negro|The Smiths
+M|The Queen Is Dead|1986|humor negro,melancolía,sátira|The Smiths
+M|Hatful of Hollow|1984|melancolía,intimidad,humor negro|The Smiths
 M|Automatic for the People R.E.M.|1992|melancolía,intimidad,arte
 M|Nevermind Nirvana|1991|alienación,tensión,identidad
 M|In Utero Nirvana|1993|tensión,alienación,identidad
-M|:Kid A|2000|tecnología,alienación,poco convencional|Radiohead
-M|:In Rainbows|2007|intimidad,melancolía,arte|Radiohead
-M|:A Moon Shaped Pool|2016|melancolía,alienación,arte|Radiohead
+M|Kid A|2000|tecnología,alienación,poco convencional|Radiohead
+M|In Rainbows|2007|intimidad,melancolía,arte|Radiohead
+M|A Moon Shaped Pool|2016|melancolía,alienación,arte|Radiohead
 M|Heaven or Las Vegas Cocteau Twins|1990|asombro,arte,calma
-M|:Spiderland|1991|tensión,alienación,poco convencional|Slint
-M|:Ágætis Byrjun|1999|asombro,calma,arte|Sigur Rós
+M|Spiderland|1991|tensión,alienación,poco convencional|Slint
+M|Ágætis Byrjun|1999|asombro,calma,arte|Sigur Rós
 M|Homogenic Björk|1997|poco convencional,arte,identidad
-M|:Vespertine|2001|intimidad,arte,calma|Björk
+M|Vespertine|2001|intimidad,arte,calma|Björk
 M|Blue Lines Massive Attack|1991|calma,intimidad,arte
-M|:Maxinquaye|1995|alienación,tensión,intimidad|Tricky
-M|:Selected Ambient Works 85-92|1992|calma,tecnología,asombro|Aphex Twin
-M|:Richard D. James Album|1996|tecnología,poco convencional,tensión|Aphex Twin
-M|:Syro|2014|tecnología,poco convencional,arte|Aphex Twin
-M|:Another Green World|1975|arte,asombro,calma|Brian Eno
+M|Maxinquaye|1995|alienación,tensión,intimidad|Tricky
+M|Selected Ambient Works 85-92|1992|calma,tecnología,asombro|Aphex Twin
+M|Richard D. James Album|1996|tecnología,poco convencional,tensión|Aphex Twin
+M|Syro|2014|tecnología,poco convencional,arte|Aphex Twin
+M|Another Green World|1975|arte,asombro,calma|Brian Eno
 M|Station to Station David Bowie|1976|arte,alienación,tensión
 M|The Rise and Fall of Ziggy Stardust and the Spiders from Mars David Bowie|1972|fantasía,arte,identidad
-M|:Hounds of Love|1985|arte,poco convencional,intimidad|Kate Bush
-M|:Purple Rain|1984|arte,identidad,asombro|Prince & The Revolution
-M|:Sign O' The Times|1987|arte,poco convencional,identidad|Prince
-M|:Off the Wall|1979|arte,calma,asombro|Michael Jackson
-M|:Back to Black|2006|melancolía,intimidad,tradición|Amy Winehouse
-M|:good kid, m.A.A.d city|2012|clase social,crimen,identidad|Kendrick Lamar
-M|:DAMN.|2017|política,identidad,tensión|Kendrick Lamar
-M|:My Beautiful Dark Twisted Fantasy|2010|arte,identidad,asombro|Kanye West
-M|:The College Dropout|2004|arte,identidad,humor negro|Kanye West
-M|:The Miseducation of Lauryn Hill|1998|identidad,familia,arte|Lauryn Hill
-M|:MTV Unplugged No. 2.0|2002|intimidad,arte,filosofía|Lauryn Hill
-M|:Illmatic|1994|crimen,clase social,identidad|Nas
-M|:Enter the Wu-Tang (36 Chambers)|1993|crimen,arte,tensión|Wu-Tang Clan
-M|:Aquemini|1998|arte,poco convencional,identidad|Outkast
-M|:The Marshall Mathers LP|2000|tensión,humor negro,identidad|Eminem
+M|Hounds of Love|1985|arte,poco convencional,intimidad|Kate Bush
+M|Purple Rain|1984|arte,identidad,asombro|Prince & The Revolution
+M|Sign O' The Times|1987|arte,poco convencional,identidad|Prince
+M|Off the Wall|1979|arte,calma,asombro|Michael Jackson
+M|Back to Black|2006|melancolía,intimidad,tradición|Amy Winehouse
+M|good kid, m.A.A.d city|2012|clase social,crimen,identidad|Kendrick Lamar
+M|DAMN.|2017|política,identidad,tensión|Kendrick Lamar
+M|My Beautiful Dark Twisted Fantasy|2010|arte,identidad,asombro|Kanye West
+M|The College Dropout|2004|arte,identidad,humor negro|Kanye West
+M|The Miseducation of Lauryn Hill|1998|identidad,familia,arte|Lauryn Hill
+M|MTV Unplugged No. 2.0|2002|intimidad,arte,filosofía|Lauryn Hill
+M|Illmatic|1994|crimen,clase social,identidad|Nas
+M|Enter the Wu-Tang (36 Chambers)|1993|crimen,arte,tensión|Wu-Tang Clan
+M|Aquemini|1998|arte,poco convencional,identidad|Outkast
+M|The Marshall Mathers LP|2000|tensión,humor negro,identidad|Eminem
 M|Channel Orange Frank Ocean|2012|intimidad,melancolía,arte
-M|:Demon Days|2005|sátira,tecnología,medios|Gorillaz
-M|:The Suburbs|2010|melancolía,familia,clase social|Arcade Fire
+M|Demon Days|2005|sátira,tecnología,medios|Gorillaz
+M|The Suburbs|2010|melancolía,familia,clase social|Arcade Fire
 M|Is This It The Strokes|2001|calma,identidad,arte
 M|The Lonesome Crowded West Modest Mouse|1997|alienación,melancolía,poco convencional
 M|Pinkerton Weezer|1996|intimidad,incomodidad,melancolía
 M|Weezer (Blue Album) Weezer|1994|calma,humor negro,arte
-M|:Either/Or|1997|melancolía,intimidad,arte|Elliott Smith
+M|Either/Or|1997|melancolía,intimidad,arte|Elliott Smith
 M|Carrie & Lowell Sufjan Stevens|2015|melancolía,familia,intimidad
 M|For Emma, Forever Ago Bon Iver|2007|melancolía,calma,intimidad
 M|Yankee Hotel Foxtrot Wilco|2002|poco convencional,melancolía,arte
-M|:The Magnolia Electric Co.|2003|melancolía,intimidad,tradición|Songs: Ohia
-M|:Fleet Foxes|2008|tradición,calma,asombro|Fleet Foxes
-M|:Helplessness Blues|2011|melancolía,tradición,identidad|Fleet Foxes
-M|:I'm Wide Awake, It's Morning|2005|política,melancolía,intimidad|Bright Eyes
-M|:The Glow, Pt. 2|2001|poco convencional,asombro,melancolía|The Microphones
-M|:Have One On Me|2010|arte,tradición,intimidad|Joanna Newsom
+M|The Magnolia Electric Co.|2003|melancolía,intimidad,tradición|Songs: Ohia
+M|Fleet Foxes|2008|tradición,calma,asombro|Fleet Foxes
+M|Helplessness Blues|2011|melancolía,tradición,identidad|Fleet Foxes
+M|I'm Wide Awake, It's Morning|2005|política,melancolía,intimidad|Bright Eyes
+M|The Glow, Pt. 2|2001|poco convencional,asombro,melancolía|The Microphones
+M|Have One On Me|2010|arte,tradición,intimidad|Joanna Newsom
 M|To Be Kind Swans|2014|tensión,poco convencional,arte
-M|:Untrue|2007|alienación,melancolía,tecnología|Burial
-M|:Untilted|2005|tecnología,poco convencional,tensión|Autechre
-M|:Cosmogramma|2010|poco convencional,asombro,tecnología|Flying Lotus
-M|:There Is Love in You|2010|calma,arte,intimidad|Four Tet
+M|Untrue|2007|alienación,melancolía,tecnología|Burial
+M|Untilted|2005|tecnología,poco convencional,tensión|Autechre
+M|Cosmogramma|2010|poco convencional,asombro,tecnología|Flying Lotus
+M|There Is Love in You|2010|calma,arte,intimidad|Four Tet
 M|Play Moby|1999|calma,medios,melancolía
-M|:Moon Safari|1998|calma,asombro,intimidad|Air
+M|Moon Safari|1998|calma,asombro,intimidad|Air
 M|Premiers Symptômes Air|1997|calma,arte,asombro
-M|:Random Access Memories|2013|arte,asombro,medios|Daft Punk
+M|Random Access Memories|2013|arte,asombro,medios|Daft Punk
 M|Alive 2007 Daft Punk|2007|asombro,arte,tecnología
-M|:Hurry up, We're Dreaming|2011|asombro,melancolía,arte|M83
+M|Hurry up, We're Dreaming|2011|asombro,melancolía,arte|M83
 M|The Fat of the Land The Prodigy|1997|tensión,tecnología,arte
 M|Fever Ray Fever Ray|2009|poco convencional,alienación,arte
-M|:Silent Shout|2006|tecnología,poco convencional,alienación|The Knife
+M|Silent Shout|2006|tecnología,poco convencional,alienación|The Knife
 M|The xx The xx|2009|intimidad,calma,melancolía
 M|In Colour Jamie xx|2015|arte,calma,melancolía
 M|In Waves Jamie xx|2024|calma,arte,melancolía
 M|Stranger in the Alps Phoebe Bridgers|2017|melancolía,intimidad,arte
 M|Pure Heroine Lorde|2013|identidad,melancolía,arte
-M|:evermore|2020|melancolía,tradición,intimidad|Taylor Swift
+M|evermore|2020|melancolía,tradición,intimidad|Taylor Swift
 M|Un Verano Sin Ti Bad Bunny|2022|calma,arte,asombro
 M|YHLQMDLG Bad Bunny|2020|arte,identidad,calma
 M|Motomami Rosalía|2022|poco convencional,arte,identidad
 M|El Madrileño C. Tangana|2021|tradición,arte,intimidad
-M|:Una Semana en el Motor de un Autobús|1998|melancolía,arte,identidad|Los Planetas
+M|Una Semana en el Motor de un Autobús|1998|melancolía,arte,identidad|Los Planetas
 M|Descanso Dominical Mecano|1988|arte,melancolía,calma
-M|:Bailar en la cueva|2014|arte,identidad,calma|Jorge Drexler
+M|Bailar en la cueva|2014|arte,identidad,calma|Jorge Drexler
 M|Revés/Yo Soy Café Tacvba|1999|arte,poco convencional,asombro
-M|:Signos|1986|arte,tensión,identidad|Soda Stereo
-M|:Bocanada|1999|arte,melancolía,asombro|Gustavo Cerati
-M|:El Amor Después del Amor|1992|intimidad,arte,calma|Fito Páez
-M|:Al Final de Este Viaje...|1978|política,arte,intimidad|Silvio Rodríguez
+M|Signos|1986|arte,tensión,identidad|Soda Stereo
+M|Bocanada|1999|arte,melancolía,asombro|Gustavo Cerati
+M|El Amor Después del Amor|1992|intimidad,arte,calma|Fito Páez
+M|Al Final de Este Viaje...|1978|política,arte,intimidad|Silvio Rodríguez
 M|Mañana Será Bonito Karol G|2023|calma,arte,identidad
 M|Fijación Oral, Vol. 1 Shakira|2005|arte,identidad,calma
-M|:Limón y Sal|2006|intimidad,arte,calma|Julieta Venegas
-M|:Hasta la Raíz|2015|tradición,intimidad,arte|Natalia Lafourcade
-M|:Entren los Que Quieran|2010|política,sátira,clase social|Calle 13
-M|:Residente|2017|política,identidad,arte|Residente
+M|Limón y Sal|2006|intimidad,arte,calma|Julieta Venegas
+M|Hasta la Raíz|2015|tradición,intimidad,arte|Natalia Lafourcade
+M|Entren los Que Quieran|2010|política,sátira,clase social|Calle 13
+M|Residente|2017|política,identidad,arte|Residente
 M|Libertinaje Bersuit Vergarabat|1998|tensión,sátira,clase social
 M|MAGDALENE FKA twigs|2019|intimidad,arte,identidad
 M|LP1 FKA twigs|2014|intimidad,poco convencional,arte
 M|Overgrown James Blake|2013|intimidad,calma,melancolía
-M|:OIL OF EVERY PEARL'S UN-INSIDES|2018|poco convencional,tecnología,arte|SOPHIE
+M|OIL OF EVERY PEARL'S UN-INSIDES|2018|poco convencional,tecnología,arte|SOPHIE
 M|Art Angels Grimes|2015|arte,poco convencional,asombro
-M|:WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?|2019|melancolía,alienación,arte|Billie Eilish
+M|WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?|2019|melancolía,alienación,arte|Billie Eilish
 M|Sometimes I Might Be Introvert Little Simz|2021|identidad,arte,política
 M|NO THANK YOU Little Simz|2022|arte,identidad,política
 B|Cien años de soledad|1967|familia,tradición,asombro
@@ -928,24 +928,24 @@ D|The Emperor's Naked Army Marches On|1987|política,conducta humana,poco conven
 D|The War Game|1966|política,tensión,medios
 D|F for Fake|1973|medios,arte,poco convencional
 D|Gates of Heaven|1978|conducta humana,calma,poco convencional
-P|:This American Life|1995|investigación,conducta humana,medios|This American Life
-P|:Planet Money|2008|trabajo,clase social,investigación|NPR
-P|:the memory palace|2008|tradición,melancolía,investigación|Nate DiMeo
+P|This American Life|1995|investigación,conducta humana,medios|This American Life
+P|Planet Money|2008|trabajo,clase social,investigación|NPR
+P|the memory palace|2008|tradición,melancolía,investigación|Nate DiMeo
 P|My Favorite Murder|2016|crimen,humor negro,conducta humana
-P|:Stuff You Should Know|2008|investigación,conducta humana,calma|iHeartPodcasts
-P|:Invisibilia|2015|conducta humana,investigación,poco convencional|NPR
-P|:The History of Rome|2007|tradición,política,investigación|Mike Duncan
+P|Stuff You Should Know|2008|investigación,conducta humana,calma|iHeartPodcasts
+P|Invisibilia|2015|conducta humana,investigación,poco convencional|NPR
+P|The History of Rome|2007|tradición,política,investigación|Mike Duncan
 P|Hardcore History|2006|tensión,tradición,investigación
-P|:The Rest Is Politics|2022|política,medios,sátira|Goalhanger
-P|:Pod Save America|2017|política,sátira,medios|Pod Save America
+P|The Rest Is Politics|2022|política,medios,sátira|Goalhanger
+P|Pod Save America|2017|política,sátira,medios|Pod Save America
 P|WTF with Marc Maron|2009|humor negro,intimidad,medios
-P|:Conan O’Brien Needs A Friend|2018|humor negro,intimidad,incomodidad|Team Coco & Earwolf
-P|:SmartLess|2020|humor negro,medios,incomodidad|Jason Bateman, Sean Hayes, Will Arnett
+P|Conan O’Brien Needs A Friend|2018|humor negro,intimidad,incomodidad|Team Coco & Earwolf
+P|SmartLess|2020|humor negro,medios,incomodidad|Jason Bateman, Sean Hayes, Will Arnett
 P|Scriptnotes|2011|arte,trabajo,investigación
-P|:Song Exploder|2014|arte,trabajo,intimidad|Hrishikesh Hirway
-P|:Switched on Pop|2014|arte,medios,investigación|Vulture
-P|:Cocaine & Rhinestones: The History of Country Music|2017|arte,tradición,crimen|Tyler Mahan Coe
-P|:The Teacher's Pet|2018|crimen,investigación,medios|The Australian
+P|Song Exploder|2014|arte,trabajo,intimidad|Hrishikesh Hirway
+P|Switched on Pop|2014|arte,medios,investigación|Vulture
+P|Cocaine & Rhinestones: The History of Country Music|2017|arte,tradición,crimen|Tyler Mahan Coe
+P|The Teacher's Pet|2018|crimen,investigación,medios|The Australian
 M|EL BAIFO|2026|arte,tradición|Quevedo
 M|PBR ELBAIFO - Single|2026|arte,tradición|mvrk & Quevedo
 M|SOY MEJOR 2.0 - Single|2026|arte,tradición|Kristina, Quevedo & Came Beats
@@ -1782,6 +1782,7 @@ function render() {
       '<h2>YouTube</h2>' +
       '<label class="field">Enlace de tu canal o de una playlist pública<br><input id="ytu" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.youtube.com/@tuusuario" value="' + esc(S.keys.ytl || '') + '"></label>' +
       '<button data-yt>Importar YouTube</button>' +
+      '<p class="hint">Si tu enlace es /@usuario: en YouTube abre tu canal, Compartir, Copiar enlace. Si empieza por /channel/UC… vale tal cual; si no, pega una playlist pública.</p>' +
       '<h2>Tus datos</h2><button data-off>Borrar lo importado</button>';
   }
 
@@ -1829,18 +1830,17 @@ async function once(url, ms) {
   try { return await fetch(url, {signal: c.signal}); }
   finally { clearTimeout(t); }
 }
+const okText = (t, allowHtml) => !!t && t.length > 120 && (allowHtml || !/^\s*<(!doctype|html)/i.test(t));
 async function fetchText(url, allowHtml) {
+  const attempt = async p => {
+    const r = await once(p(url), 25000);
+    if (!r.ok) throw Error('status ' + r.status);
+    const t = await r.text();
+    if (!okText(t, allowHtml)) throw Error('cuerpo raro');
+    return t;
+  };
   for (let round = 0; round < 2; round++) {
-    for (const p of PROXIES) {
-      try {
-        const r = await once(p(url), round === 0 ? 30000 : 15000);
-        if (!r.ok) continue;
-        const t = await r.text();
-        if (t && t.length > 120 && (allowHtml || !/^\s*<(!doctype|html)/i.test(t))) return t;
-      } catch (e) {}
-      await wait(400);
-    }
-    await wait(900);
+    try { return await Promise.any(PROXIES.map(attempt)); } catch (e) {}
   }
   throw Error('no he podido llegar');
 }
@@ -1951,7 +1951,7 @@ async function importYouTube(link) {
       if (id) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id[1];
     } catch (e) {}
   }
-  if (!feed) return fail('No he podido resolver ese canal. Pega el enlace de una playlist publica o el del canal con /channel/UC...');
+  if (!feed) return fail('Ese enlace no se puede leer sin clave de API. Pega el del canal con /channel/UC… (YouTube: tu canal, Compartir, Copiar enlace) o una playlist pública.');
   S.keys.ytl = raw; save();
   progress('Leyendo YouTube…');
   let txt;
