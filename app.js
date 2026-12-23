@@ -1690,12 +1690,11 @@ const card = (x, p, w) => '<article>' + art(x) + '<div class="info"><span class=
 function withWhy(list, p) {
   const recent = [];
   return list.map(x => {
-    let w = why(x, p);
-    if (!w) return card(x, p, '');
-    if (recent.indexOf(w) >= 0) return card(x, p, '');
-    recent.push(w);
-    if (recent.length > 4) recent.shift();
-    return card(x, p, w);
+    const w = why(x, p);
+    const dup = !!w && recent.indexOf(w) >= 0;
+    recent.push(w || '');
+    if (recent.length > 6) recent.shift();
+    return card(x, p, dup ? '' : w);
   }).join('');
 }
 const grid = (l, p) => l.length ? '<div class="grid">' + withWhy(l, p) + '</div>' : '<p>Aquí no hay nada todavía.</p>';
