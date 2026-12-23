@@ -1573,7 +1573,7 @@ async function fetchText(url, allowHtml) {
   for (let round = 0; round < 2; round++) {
     for (const p of PROXIES) {
       try {
-        const r = await once(p(url), round === 0 ? 22000 : 12000);
+        const r = await once(p(url), round === 0 ? 30000 : 15000);
         if (!r.ok) continue;
         const t = await r.text();
         if (t && t.length > 120 && (allowHtml || !/^\s*<(!doctype|html)/i.test(t))) return t;
@@ -1691,7 +1691,7 @@ async function importYouTube(link) {
       if (id) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id[1];
     } catch (e) {}
   }
-  if (!feed) return fail('Pega el enlace de tu canal (@tuusuario) o de una playlist pública.');
+  if (!feed) return fail('No he podido resolver ese canal. Pega el enlace de una playlist publica o el del canal con /channel/UC...');
   S.keys.ytl = raw; save();
   progress('Leyendo YouTube…');
   let txt;
