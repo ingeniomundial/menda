@@ -1818,8 +1818,9 @@ function signal(name, texts) {
 
 /* ---------- leer fuera de casa: sin pedirle a nadie que cree una app ---------- */
 const PROXIES = [
-  u => 'https://api.allorigins.win/raw?url=' + E(u),
-  u => 'https://api.codetabs.com/v1/proxy?quest=' + E(u),
+  u => 'https://api.allorigins.win/raw?url=' + E(u) + '&_=' + Date.now(),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + E(u) + '&_=' + Date.now(),
+  u => 'https://thingproxy.freeboard.io/fetch/' + u,
   u => 'https://proxy.corsfix.com/?' + u,
   u => 'https://cors.eu.org/' + u
 ];
