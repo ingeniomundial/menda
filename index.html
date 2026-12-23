@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://covers.openlibrary.org https://*.mzstatic.com https://static.tvmaze.com https://upload.wikimedia.org https://*.wikimedia.org https://*.gstatic.com; connect-src 'self' https://itunes.apple.com https://openlibrary.org https://api.tvmaze.com https://api.themoviedb.org https://en.wikipedia.org https://es.wikipedia.org https://accounts.spotify.com https://api.spotify.com https://www.googleapis.com https://content.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com https://accounts.youtube.com https://www.google.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Menda</title>
+<meta name="description" content="Menda: catálogo de películas, series, música, libros, documentales y pódcast con recomendaciones según tu gusto.">
 <script src="https://accounts.google.com/gsi/client" async></script>
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--card:#fff;--fill:#e8e8ed;--bar:#f5f5f7cc;--blue:#0066cc;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -13,107 +15,21 @@ button,input,.file{font:inherit;font-size:.9rem;color:var(--ink);background:var(
 nav button{background:none;color:var(--mute)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--blue)}
 h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:600;line-height:1.07;letter-spacing:-.025em;text-align:center;margin:64px auto 40px;max-width:12em}
 h2{font-size:1.75rem;font-weight:600;letter-spacing:-.015em;margin:56px 0 16px}p{color:var(--mute)}
+a{color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;grid-auto-flow:dense}
 article{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .art{min-height:220px;padding:22px;display:flex;align-items:flex-end;font-size:1.6rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:#fff}
 @media(min-width:700px){.big{grid-column:span 2;grid-row:span 2}.big .art{flex:1;font-size:3rem}}
 .info{padding:16px 20px}.info p{margin:2px 0 14px;font-size:.92rem}.info b{font-weight:600}.acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{font-size:.78rem;padding:4px 10px}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:20px}.duel button{border-radius:20px;padding:0;overflow:hidden;text-align:left}.duel .art{min-height:260px}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:20px}.duel button{border-radius:20px;padding:0;overflow:hidden;text-align:left;background:var(--card)}.duel .art{min-height:260px}.duel .cap{display:block;padding:10px 14px;font-size:.9rem;font-weight:600}
 .map{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}.bub{border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;font-weight:600;line-height:1.2}
 </style>
-<style>.art{aspect-ratio:2/3;min-height:0;position:relative}.art.sq{aspect-ratio:1}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.big .art{aspect-ratio:auto;min-height:420px}.duel .art{min-height:0}.field{display:block;margin:8px 0}.field input{width:100%;max-width:460px}</style></head><body><main>
+<style>.art{aspect-ratio:2/3;min-height:0;position:relative}.art.sq{aspect-ratio:1}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.big .art{aspect-ratio:auto;min-height:420px}.duel .art{min-height:0}.field{display:block;margin:8px 0}.field input{width:100%;max-width:460px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips button{font-size:.85rem}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.hint{font-size:.82rem}
+#q{width:100%;max-width:460px;border-radius:12px;padding:10px 14px;margin:6px 0 4px}
+</style></head><body><main>
 <header><div class="logo">Menda</div><nav id="nav"></nav></header><div id="view"></div></main>
-<script>
-const KIND={F:'Película',S:'Serie',M:'Álbum',B:'Libro',P:'Pódcast',D:'Documental'};
-const C=`F|Parasite|2019|sátira,clase social,humor negro,tensión
-F|The Square|2017|sátira,incomodidad,arte,clase social
-F|Toni Erdmann|2016|incomodidad,familia,humor negro,trabajo
-F|Synecdoche, New York|2008|filosofía,poco convencional,identidad,arte
-F|Nightcrawler|2014|medios,tensión,sátira,obsesión
-F|Spirited Away|2001|fantasía,identidad,asombro,familia
-S|Nathan for You|2013|incomodidad,poco convencional,conducta humana,humor negro
-S|Fleabag|2016|incomodidad,humor negro,familia,intimidad
-S|Severance|2022|trabajo,identidad,misterio,filosofía
-S|The Rehearsal|2022|poco convencional,conducta humana,incomodidad,identidad
-D|The Act of Killing|2012|investigación,poco convencional,conducta humana,política
-D|Man on Wire|2008|obsesión,asombro,tensión
-D|The Thin Blue Line|1988|investigación,crimen,poco convencional
-D|HyperNormalisation|2016|política,medios,filosofía
-M|OK Computer Radiohead|1997|alienación,tecnología,melancolía
-M|To Pimp a Butterfly Kendrick Lamar|2015|clase social,política,identidad
-M|El mal querer Rosalía|2018|intimidad,identidad,arte,tradición
-M|Currents Tame Impala|2015|identidad,melancolía,asombro
-M|Kind of Blue Miles Davis|1959|calma,arte,asombro
-B|The Stranger|1942|filosofía,alienación,crimen
-B|In Cold Blood|1966|investigación,crimen,conducta humana
-B|Nineteen Eighty-Four|1949|política,tecnología,medios,tensión
-B|Ficciones|1944|poco convencional,filosofía,misterio,asombro
-B|Never Let Me Go|2005|melancolía,identidad,tecnología,intimidad
-B|Bullshit Jobs|2018|trabajo,clase social,sátira,conducta humana
-P|Serial|2014|investigación,crimen,misterio
-P|Radiolab|2002|asombro,investigación,filosofía
-P|Search Engine|2023|tecnología,investigación,conducta humana`.split('\n').map((l,id)=>{const[k,t,y,g]=l.split('|');return{id,k,t,y:+y,g:g.split(',')}});
-let S={r:{},saved:[],adj:{},sig:{},img:{},extra:[],keys:{},duel:0},view='Inicio',note='',q='',spin=0;
-try{Object.assign(S,JSON.parse(localStorage.menda2||'{}'))}catch(e){}
-const save=()=>{try{localStorage.menda2=JSON.stringify(S)}catch(e){}};
-const all=()=>[...C,...S.extra],get=id=>all().find(x=>x.id==id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const COL=['#8e3b46','#1f4e79','#2f6b57','#5b3f8c','#8a5a2b'],W={love:2,like:1,seen:0,no:-1,hide:-2};
-function profile(){const p={...S.adj};Object.values(S.sig).forEach(s=>{for(const g in s)p[g]=(p[g]||0)+s[g]});for(const[id,a]of Object.entries(S.r))get(id)?.g.forEach(g=>p[g]=(p[g]||0)+W[a]*(id>=1000?.3:1));return p}
-const score=(x,p)=>x.g.reduce((s,g)=>s+(p[g]||0),0)/Math.sqrt(x.g.length||1);
-const why=(x,p)=>{const t=x.g.filter(g=>p[g]>0).sort((a,b)=>p[b]-p[a]).slice(0,2);return t.length?'Porque tiras hacia '+t.join(' y ')+'.':'Un punto de partida: aún no sé si va contigo.'};
-const J=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw Error(r.status);return r.json()};
-const E=encodeURIComponent;
-async function cover(x){const t=E(x.t);
-if(x.k=='M'||x.k=='P'){const d=await J(`https://itunes.apple.com/search?term=${t}&limit=1&entity=${x.k=='M'?'album':'podcast'}`);return d.results[0]?.artworkUrl100.replace('100x100','600x600')}
-if(x.k=='B'){const d=await J(`https://openlibrary.org/search.json?title=${t}&limit=1`),i=d.docs[0]?.cover_i;return i&&`https://covers.openlibrary.org/b/id/${i}-L.jpg`}
-if(x.k=='S')return(await J(`https://api.tvmaze.com/singlesearch/shows?q=${t}`)).image?.original;
-if(S.keys.tmdb){const m=(await J(`https://api.themoviedb.org/3/search/movie?api_key=${E(S.keys.tmdb)}&query=${t}&year=${x.y}`)).results[0];if(m?.poster_path)return'https://image.tmdb.org/t/p/w500'+m.poster_path}
-const d=await J(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=${E(x.t+' '+x.y+' film')}&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any`);return Object.values(d.query?.pages||{})[0]?.thumbnail?.source}
-const tried=new Set();
-async function loadCovers(){for(const el of document.querySelectorAll('[data-c]')){const x=get(el.dataset.c);if(S.img[x.id]||tried.has(x.id))continue;tried.add(x.id);try{const u=await cover(x);if(u){S.img[x.id]=u;save();document.querySelectorAll(`[data-c="${x.id}"]`).forEach(e=>e.innerHTML=img(u,x))}}catch(e){}}}
-const img=(u,x)=>`<img src="${esc(u)}" alt="${esc(x.t)}">`;
-const art=x=>`<div class="art ${x.k=='M'||x.k=='P'?'sq':''}" data-c="${x.id}" style="background:linear-gradient(165deg,${COL[x.id%5]},#111118)">${S.img[x.id]?img(S.img[x.id],x):esc(x.t)}</div>`;
-const card=(x,p)=>`<article>${art(x)}<div class="info"><b>${esc(x.t)}</b><br><small>${KIND[x.k]}, ${x.y}</small><p>${why(x,p)}</p><div class="acts">${[['love','Me encanta'],['like','Me gusta'],['no','No me interesa'],['seen','Ya lo conozco'],['hide','Menos así'],['save',S.saved.includes(x.id)?'Quitar':'Guardar']].map(([a,n])=>`<button data-a="${a}" data-id="${x.id}" aria-pressed="${S.r[x.id]==a}">${n}</button>`).join('')}</div></div></article>`;
-const grid=(l,p)=>l.length?`<div class="grid">${l.map(x=>card(x,p)).join('')}</div>`:'<p>Aquí no hay nada todavía.</p>';
-const field=(k,n)=>`<label class="field">${n}<br><input data-key="${k}" value="${esc(S.keys[k]||'')}"></label>`;
-function render(){const p=profile(),rank=all().filter(x=>!(x.id in S.r)).sort((a,b)=>score(b,p)-score(a,p));let h='';
-nav.innerHTML=['Inicio','Explorar','Mi gusto','Guardados','Conexiones'].map(v=>`<button data-v="${v}" aria-pressed="${v==view}">${v}</button>`).join('');
-if(view=='Inicio'){const d=[[6,13],[0,5],[14,18],[20,22]][S.duel],out=rank.filter(x=>x.g.some(g=>p[g]>0)&&x.g.filter(g=>!p[g]).length>1);
-h='<h1>Descubre lo próximo que te va a encantar.</h1>'+(d?`<h2>¿Cuál te llama más?</h2><div class="duel">${d.map(i=>`<button data-duel="${i}">${art(C[i])}</button>`).join('')}</div><p><button data-duel="no">Ninguno</button></p>`:'')+`<h2>Para ti</h2>${grid(rank.slice(0,8),p)}<h2>Sorpréndeme</h2><p><button data-spin>Otra</button></p>${grid(out.length?[out[spin%out.length]]:[],p)}`}
-if(view=='Explorar'){const w=q.toLowerCase();h=`<h2>Explorar</h2><input id="q" placeholder="Título, tipo o tema" value="${esc(q)}"><p>Pulsa Intro para buscar.</p>${grid(rank.filter(x=>(x.t+' '+KIND[x.k]+' '+x.g.join(' ')).toLowerCase().includes(w)),p)}`}
-if(view=='Mi gusto'){const t=Object.entries(p).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]);h='<h2>Tu gusto, hasta ahora</h2>'+(t.length?t.map(([g,v])=>`<p><button data-adj="${g}" data-d="-1" aria-label="Menos">−</button> <button data-adj="${g}" data-d="1" aria-label="Más">+</button> ${g} (${v.toFixed(1)})</p>`).join(''):'<p>Valora algo para empezar.</p>')}
-if(view=='Guardados')h='<h2>Guardados</h2>'+grid(S.saved.map(get).filter(Boolean),p);
-if(view=='Conexiones')h=`<h2>Conexiones</h2><p role="status">${note}</p><p>Dirección de retorno para Spotify: ${location.origin+location.pathname}</p><h2>Letterboxd</h2><p>Sube el archivo ratings.csv de tu exportación. Con la clave de TMDB se añaden tus películas; sin ella, solo cuentan las del catálogo.</p>${field('tmdb','Clave API de TMDB')}<input type="file" id="csv" accept=".csv"><h2>Spotify</h2>${field('sp','Client ID')}<button data-sp>Conectar Spotify</button><h2>YouTube</h2>${field('yt','Client ID de Google (OAuth web)')}<button data-yt>Conectar YouTube</button><h2>Tus datos</h2><button data-off>Borrar lo importado</button>`;
-document.getElementById('view').innerHTML=h;loadCovers()}
-const MAP=[[/indie|alternative|sad|emo|shoegaze/,'melancolía'],[/hip hop|rap|punk|polít|politi|news|noticias/,'política'],[/jazz|classical|ambient|lofi|relax/,'calma'],[/flamenco|folk|tradici/,'tradición'],[/psych|space|science|ciencia/,'asombro'],[/experimental|art /,'poco convencional'],[/electro|techno|tech|tecnolog/,'tecnología'],[/comedy|comedia|humor/,'humor negro'],[/crime|crimen|misterio/,'crimen'],[/document|investig|history|historia/,'investigación'],[/philosoph|filosof/,'filosofía']];
-function signal(name,texts){const s={};texts.forEach(t=>MAP.forEach(([r,g])=>{if(r.test(t.toLowerCase()))s[g]=(s[g]||0)+1}));const m=Math.max(1,...Object.values(s));for(const g in s)s[g]=+(3*s[g]/m).toFixed(1);S.sig[name]=s;note=`${name}: ${texts.length} elementos leídos, ${Object.keys(s).length} temas detectados.`;view='Conexiones';save();render()}
-const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
-async function spotify(){if(!S.keys.sp)return fail('Falta el Client ID de Spotify.');const v=b64(crypto.getRandomValues(new Uint8Array(48)));sessionStorage.v=v;
-location='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:S.keys.sp,response_type:'code',redirect_uri:location.origin+location.pathname,scope:'user-top-read',code_challenge_method:'S256',code_challenge:b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))})}
-async function spotifyBack(){const code=new URLSearchParams(location.search).get('code');if(!code||!sessionStorage.v)return;history.replaceState(null,'',location.pathname);
-try{const t=await J('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:S.keys.sp,grant_type:'authorization_code',code,redirect_uri:location.origin+location.pathname,code_verifier:sessionStorage.v})});
-const d=await J('https://api.spotify.com/v1/me/top/artists?limit=50',{headers:{Authorization:'Bearer '+t.access_token}});signal('Spotify',d.items.map(a=>(a.genres||[]).join(' ')+' '))}catch(e){fail('Spotify ha rechazado la conexión ('+e.message+'). Revisa que tu usuario esté autorizado en la app.')}}
-function youtube(){if(!S.keys.yt||!window.google)return fail('Falta el Client ID de Google o no ha cargado su script.');google.accounts.oauth2.initTokenClient({client_id:S.keys.yt,scope:'https://www.googleapis.com/auth/youtube.readonly',callback:async t=>{try{const d=await J('https://www.googleapis.com/youtube/v3/subscriptions?part=snippet&mine=true&maxResults=50',{headers:{Authorization:'Bearer '+t.access_token}});signal('YouTube',d.items.map(i=>i.snippet.title+' '+i.snippet.description))}catch(e){fail('YouTube ha dado error '+e.message)}}}).requestAccessToken()}
-function fail(m){note=m;view='Conexiones';render()}
-const GEN={28:'tensión',53:'tensión',35:'humor negro',80:'crimen',99:'investigación',18:'intimidad',10751:'familia',14:'fantasía',12:'asombro',878:'tecnología',9648:'misterio',36:'tradición',10749:'intimidad',10752:'política',27:'tensión'};
-async function letterboxd(file){const rows=(await file.text()).trim().split(/\r?\n/).map(l=>(l.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))),hd=rows.shift(),[n,y,r]=['Name','Year','Rating'].map(k=>hd.indexOf(k));
-if(n<0||r<0)return fail('Ese archivo no es ratings.csv.');let done=0;const list=rows.slice(-150);
-for(const[i,c]of list.entries()){let x=all().find(m=>m.t.toLowerCase()==c[n].toLowerCase()&&m.y==c[y]);
-if(!x&&S.keys.tmdb)try{const m=(await J(`https://api.themoviedb.org/3/search/movie?api_key=${E(S.keys.tmdb)}&query=${E(c[n])}&year=${c[y]}`)).results[0];if(m){x={id:1000+S.extra.length,k:'F',t:c[n],y:+c[y],g:[...new Set(m.genre_ids.map(g=>GEN[g]).filter(Boolean))]};S.extra.push(x);if(m.poster_path)S.img[x.id]='https://image.tmdb.org/t/p/w500'+m.poster_path}}catch(e){return fail('TMDB no responde o la clave no es válida.')}
-if(x){const v=+c[r];S.r[x.id]=v>=4.5?'love':v>=3.5?'like':v>=2.5?'seen':'no';done++}
-if(i%10==0)document.querySelector('[role=status]').textContent=`Importando ${i+1} de ${list.length}…`}
-save();fail(`Letterboxd: ${done} películas importadas de ${list.length}.`)}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if('sp'in d)return spotify();if('yt'in d)return youtube();
-if(d.v)view=d.v;if('spin'in d)spin++;
-if(d.a){const id=+d.id;if(d.a=='save')S.saved=S.saved.includes(id)?S.saved.filter(i=>i!=id):[...S.saved,id];else if(S.r[id]==d.a)delete S.r[id];else S.r[id]=d.a}
-if(d.duel){if(d.duel!='no')S.r[d.duel]='like';S.duel++}
-if(d.adj)S.adj[d.adj]=(S.adj[d.adj]||0)+ +d.d;
-if('off'in d){if(b.textContent!='Pulsa otra vez')return b.textContent='Pulsa otra vez';S={...S,r:{},sig:{},extra:[],saved:[],adj:{},img:{},duel:0};tried.clear();note='Datos borrados.'}
-save();render()});
-document.addEventListener('input',e=>{const k=e.target.dataset.key;if(k){S.keys[k]=e.target.value.trim();save()}});
-document.addEventListener('change',e=>{if(e.target.id=='csv'&&e.target.files[0])letterboxd(e.target.files[0])});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='q'){q=e.target.value;render()}});
-render();spotifyBack();
-</script></body></html>
+<script src="app.js" defer></script></body></html>
