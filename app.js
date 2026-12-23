@@ -435,6 +435,7 @@ M|Sign o' the Times Prince|1987|arte,poco convencional,identidad
 M|Off the Wall Michael Jackson|1979|arte,calma,asombro
 M|Back to Black Amy Winehouse|2006|melancolía,intimidad,tradición
 M|good kid, m.A.A.d city Kendrick Lamar|2012|clase social,crimen,identidad
+M|DAMN. Kendrick Lamar|2017|política,identidad,tensión
 M|My Beautiful Dark Twisted Fantasy Kanye West|2010|arte,identidad,asombro
 M|The College Dropout Kanye West|2004|arte,identidad,humor negro
 M|The Miseducation of Lauryn Hill Lauryn Hill|1998|identidad,familia,arte
@@ -458,20 +459,24 @@ M|The Magnolia Electric Co. Songs: Ohia|2003|melancolía,intimidad,tradición
 M|Fleet Foxes Fleet Foxes|2008|tradición,calma,asombro
 M|Helplessness Blues Fleet Foxes|2011|melancolía,tradición,identidad
 M|I'm Wide Awake, It's Morning Bright Eyes|2005|política,melancolía,intimidad
+M|The Glow, Pt. 2 The Microphones|2001|poco convencional,asombro,melancolía
 M|Have One on Me Joanna Newsom|2010|arte,tradición,intimidad
 M|To Be Kind Swans|2014|tensión,poco convencional,arte
 M|Untrue Burial|2007|alienación,melancolía,tecnología
 M|Untilted Autechre|2005|tecnología,poco convencional,tensión
 M|Cosmogramma Flying Lotus|2010|poco convencional,asombro,tecnología
 M|There Is Love in You Four Tet|2010|calma,arte,intimidad
+M|Play Moby|1999|calma,medios,melancolía
 M|Moon Safari Air|1998|calma,asombro,intimidad
 M|Premiers Symptômes Air|1997|calma,arte,asombro
 M|Random Access Memories Daft Punk|2013|arte,asombro,medios
 M|Alive 2007 Daft Punk|2007|asombro,arte,tecnología
 M|Hurry Up, We're Dreaming M83|2011|asombro,melancolía,arte
 M|The Fat of the Land The Prodigy|1997|tensión,tecnología,arte
+M|Fever Ray Fever Ray|2009|poco convencional,alienación,arte
 M|Silent Shout The Knife|2006|tecnología,poco convencional,alienación
 M|The xx The xx|2009|intimidad,calma,melancolía
+M|In Colour Jamie xx|2015|arte,calma,melancolía
 M|In Waves Jamie xx|2024|calma,arte,melancolía
 M|Stranger in the Alps Phoebe Bridgers|2017|melancolía,intimidad,arte
 M|Pure Heroine Lorde|2013|identidad,melancolía,arte
@@ -480,6 +485,7 @@ M|Un Verano Sin Ti Bad Bunny|2022|calma,arte,asombro
 M|YHLQMDLG Bad Bunny|2020|arte,identidad,calma
 M|Motomami Rosalía|2022|poco convencional,arte,identidad
 M|El Madrileño C. Tangana|2021|tradición,arte,intimidad
+M|Una Semana en el Motor de un Autobús Los Planetas|1998|melancolía,arte,identidad
 M|Descanso Dominical Mecano|1988|arte,melancolía,calma
 M|Bailar en la Cueva Jorge Drexler|2014|arte,identidad,calma
 M|Revés/Yo Soy Café Tacvba|1999|arte,poco convencional,asombro
@@ -500,9 +506,12 @@ M|Overgrown James Blake|2013|intimidad,calma,melancolía
 M|Oil of Every Pearl's Un-Insides SOPHIE|2018|poco convencional,tecnología,arte
 M|Art Angels Grimes|2015|arte,poco convencional,asombro
 M|When We All Fall Asleep, Where Do We Go? Billie Eilish|2019|melancolía,alienación,arte
+M|Sometimes I Might Be Introvert Little Simz|2021|identidad,arte,política
+M|NO THANK YOU Little Simz|2022|arte,identidad,política
 B|Cien años de soledad|1967|familia,tradición,asombro
 B|El amor en los tiempos del cólera|1985|intimidad,melancolía,tradición
 B|Crónica de una muerte anunciada|1981|crimen,conducta humana,tradición
+B|El otoño del patriarca|1975|política,poco convencional,tradición
 B|Rayuela|1963|poco convencional,intimidad,filosofía
 B|Bestiario|1951|poco convencional,misterio,humor negro
 B|La casa verde|1966|poco convencional,tradición,política
@@ -540,25 +549,102 @@ B|La sombra del viento|2001|misterio,arte,tradición
 B|El juego del ángel|2008|misterio,arte,poco convencional
 B|La catedral del mar|2006|tradición,tensión,familia
 B|Los pilares de la tierra|1989|tradición,tensión,arte
+B|El nombre de la rosa|1980|misterio,tradición,filosofía
 B|El péndulo de Foucault|1988|poco convencional,filosofía,sátira
 B|La isla del día de antes|1994|poco convencional,misterio,filosofía
 B|Baudolino|2000|humor negro,tradición,poco convencional
+B|Si una noche de invierno un viajero|1979|poco convencional,arte,identidad
+B|Las ciudades invisibles|1972|asombro,arte,filosofía
+B|El barón rampante|1957|fantasía,identidad,humor negro
+B|Confesiones de una máscara|1949|identidad,intimidad,arte
+B|Kafka en la orilla|2002|poco convencional,misterio,fantasía
+B|Crónica del pájaro que da cuerda al mundo|1994|poco convencional,misterio,tensión
 B|1Q84|2009|poco convencional,misterio,intimidad
+B|Sputnik, mi amor|1999|intimidad,melancolía,poco convencional
+B|La chica del cumpleaños|2002|intimidad,melancolía,poco convencional
+B|La casa de los siete tejados|1851|tradición,misterio,familia
 B|Moby-Dick|1851|obsesión,asombro,tradición
+B|Las bostonianas|1886|intimidad,política,identidad
+B|Otra vuelta de tuerca|1898|misterio,tensión,fantasía
+B|El corazón de las tinieblas|1899|alienación,tensión,política
 B|Lord Jim|1900|identidad,alienación,obsesión
+B|El agente secreto|1907|política,tensión,misterio
+B|Nostromo|1904|política,clase social,tradición
+B|La línea de sombra|1917|identidad,tensión,melancolía
+B|El gran Gatsby|1925|clase social,melancolía,identidad
+B|Suave es la noche|1934|melancolía,intimidad,clase social
+B|Hermosos y malditos|1922|clase social,intimidad,melancolía
+B|El ruido y la furia|1929|familia,tensión,poco convencional
+B|Mientras agonizo|1930|familia,tensión,tradición
+B|Luz de agosto|1932|tensión,clase social,crimen
+B|De ratones y hombres|1937|clase social,familia,melancolía
 B|Cannery Row|1945|calma,clase social,humor negro
+B|Adiós a las armas|1929|intimidad,tensión,política
+B|Por quién doblan las campanas|1940|política,tensión,intimidad
+B|El viejo y el mar|1952|calma,obsesión,asombro
+B|París era una fiesta|1964|melancolía,arte,intimidad
+B|Sin novedad en el frente|1929|tensión,política,conducta humana
+B|La montaña mágica|1924|filosofía,intimidad,tradición
+B|Los Buddenbrook|1901|familia,clase social,tradición
+B|La metamorfosis|1915|alienación,familia,poco convencional
+B|El proceso|1925|alienación,política,poco convencional
+B|Carta al padre|1919|familia,intimidad,tensión
+B|El hombre sin atributos|1930|poco convencional,filosofía,identidad
+B|La guerra de los mundos|1898|asombro,tecnología,tensión
+B|La máquina del tiempo|1895|tecnología,asombro,poco convencional
+B|El hombre invisible|1897|tecnología,alienación,tensión
+B|Un mundo feliz|1932|tecnología,sátira,conducta humana
+B|Rebelión en la granja|1945|política,sátira,clase social
+B|Homenaje a Cataluña|1938|política,tensión,investigación
+B|Sin blanca en París y Londres|1933|clase social,melancolía,humor negro
 B|Fahrenheit 451|1953|medios,tecnología,política
 B|Crónicas marcianas|1950|asombro,melancolía,poco convencional
+B|El hombre ilustrado|1951|asombro,fantasía,poco convencional
+B|Ciberíada|1965|poco convencional,sátira,tecnología
+B|Neuromante|1984|tecnología,alienación,crimen
 B|Count Zero|1986|tecnología,crimen,misterio
 B|Snow Crash|1992|tecnología,sátira,poco convencional
+B|La chica mecánica|2009|tecnología,tensión,clase social
+B|El problema de los tres cuerpos|2008|tecnología,asombro,política
+B|El bosque oscuro|2008|tecnología,tensión,filosofía
+B|El fin de la muerte|2010|asombro,filosofía,tensión
+B|La mano izquierda de la oscuridad|1969|identidad,poco convencional,filosofía
+B|Los desposeídos|1974|política,filosofía,poco convencional
+B|El nombre del mundo es Bosque|1972|política,tradición,filosofía
 B|La rueda dentada|1971|tecnología,poco convencional,sátira
+B|La narración de Arthur Gordon Pym|1838|asombro,tensión,misterio
+B|Las aventuras de Huckleberry Finn|1884|tradición,familia,clase social
+B|Un yanqui en la corte del rey Arturo|1889|sátira,política,poco convencional
+B|Los viajes de Gulliver|1726|sátira,política,poco convencional
+B|Cándido|1759|sátira,filosofía,humor negro
+B|La cartuja de Parma|1839|política,intimidad,tradición
+B|Rojo y negro|1830|clase social,obsesión,identidad
+B|Los miserables|1862|clase social,política,familia
+B|Nuestra Señora de París|1831|tradición,tensión,familia
+B|El conde de Montecristo|1844|crimen,obsesión,investigación
+B|Los tres mosqueteros|1844|tensión,familia,humor negro
+B|Crimen y castigo|1866|crimen,obsesión,filosofía
+B|Los hermanos Karamázov|1880|familia,filosofía,crimen
+B|El idiota|1869|identidad,filosofía,intimidad
+B|Los demonios|1872|política,poco convencional,filosofía
+B|Memorias del subsuelo|1864|alienación,filosofía,humor negro
+B|Guerra y paz|1869|política,familia,tradición
+B|Anna Karénina|1878|intimidad,familia,tradición
+B|La muerte de Iván Ilich|1886|filosofía,melancolía,intimidad
+B|Almas muertas|1842|sátira,poco convencional,clase social
+B|Corazón de perro|1925|sátira,tecnología,política
+B|El Don apacible|1940|tradición,política,familia
+B|La ciudad y la ciudad|2009|crimen,misterio,poco convencional
+B|La casa de hojas|2000|poco convencional,tensión,arte
 B|Bendición|2013|tecnología,poco convencional,misterio
 B|Cadáver exquisito|2017|tensión,poco convencional,clase social
 B|Distancia de rescate|2014|tensión,misterio,familia
 B|Las cosas que perdimos en el fuego|2016|tensión,poco convencional,clase social
 B|Los peligros de fumar en la cama|2009|tensión,poco convencional,intimidad
 B|Nuestra parte de noche|2019|misterio,familia,tensión
+B|Kentukis|2018|tecnología,conducta humana,poco convencional
 B|El núcleo del disturbio|2002|humor negro,poco convencional,clase social
+B|Los siete locos|1929|política,poco convencional,alienación
 B|Los lanzallamas|1931|política,alienación,tensión
 B|Adán Buenosayres|1948|poco convencional,arte,tradición
 B|El juguete rabioso|1926|clase social,alienación,identidad
@@ -581,49 +667,145 @@ B|Largo pétalo de mar|2019|política,familia,tradición
 B|Violeta|2022|familia,política,intimidad
 B|El viento conoce mi nombre|2023|familia,tensión,política
 B|Hamnet|2020|familia,melancolía,arte
+B|El año de la muerte de Ricardo Reis|1984|identidad,melancolía,filosofía
 B|Ensayo sobre la ceguera|1995|clase social,conducta humana,tensión
 B|Ensayo sobre la lucidez|2004|política,sátira,conducta humana
+B|La balsa de piedra|1986|política,asombro,filosofía
 B|Las intermitencias de la muerte|2005|poco convencional,filosofía,sátira
 B|El hombre duplicado|2002|identidad,poco convencional,filosofía
+B|Memorial del convento|1982|tradición,arte,familia
 B|Historia del cerco de Lisboa|1989|arte,identidad,política
+B|La dama del perrito|1899|intimidad,melancolía,tradición
+B|La gaviota|1896|arte,familia,tensión
+B|Las tres hermanas|1901|familia,melancolía,trabajo
+B|El jardín de los cerezos|1904|tradición,clase social,melancolía
+B|La señora Dalloway|1925|intimidad,identidad,melancolía
+B|Al faro|1927|familia,arte,melancolía
 B|Orlando|1928|identidad,poco convencional,arte
+B|Las olas|1931|arte,poco convencional,identidad
 B|Una habitación propia|1929|arte,política,identidad
+B|Cumbres borrascosas|1847|intimidad,tensión,tradición
 B|Jane Eyre|1847|identidad,tradición,intimidad
+B|El extraño caso del doctor Jekyll y el señor Hyde|1886|identidad,poco convencional,tensión
 B|Frankenstein|1818|tecnología,identidad,tensión
 B|Drácula|1897|tensión,tradición,fantasía
+B|El retrato de Dorian Gray|1890|identidad,arte,poco convencional
+B|El fantasma de Canterville|1887|humor negro,fantasía,sátira
+B|La importancia de llamarse Ernesto|1895|sátira,identidad,humor negro
+B|Casa desolada|1853|clase social,misterio,tradición
+B|Tiempos difíciles|1854|clase social,trabajo,sátira
+B|Grandes esperanzas|1861|clase social,identidad,tradición
+B|Historia de dos ciudades|1859|política,tensión,tradición
+B|Nuestro común amigo|1865|clase social,intimidad,misterio
+B|El señor de los anillos|1954|fantasía,tradición,asombro
+B|El hobbit|1937|fantasía,asombro,familia
+B|El Silmarillion|1977|tradición,fantasía,arte
+B|La historia de Kullervo|2015|tensión,tradición,fantasía
+B|Juego de tronos|1996|política,familia,tensión
+B|Choque de reyes|1998|política,tensión,familia
+B|Tormenta de espadas|2000|política,tensión,crimen
+B|Festín de cuervos|2005|política,crimen,tensión
+B|Danza de dragones|2011|política,tensión,tradición
+B|El nombre del viento|2007|arte,misterio,fantasía
+B|El temor de un hombre sabio|2011|arte,misterio,poco convencional
 B|Palabras de luz|2014|fantasía,tensión,misterio
+B|Juramentada|2017|tensión,tradición,asombro
+B|El ritmo de la guerra|2020|tensión,familia,asombro
+B|Fundación e Imperio|1952|política,tensión,tecnología
+B|Segunda Fundación|1953|política,misterio,tecnología
+B|Yo, robot|1950|tecnología,conducta humana,filosofía
+B|El fin de la eternidad|1955|tecnología,poco convencional,filosofía
+B|Los propios dioses|1972|tecnología,asombro,filosofía
+B|La última pregunta|1956|asombro,filosofía,tensión
+B|Soy leyenda|1954|alienación,tensión,poco convencional
+B|El hombre menguante|1956|alienación,tensión,poco convencional
+B|La casa infernal|1971|tensión,fantasía,misterio
+B|El resplandor|1977|tensión,familia,misterio
 B|It|1986|tensión,familia,tradición
 B|Carrie|1974|tensión,identidad,conducta humana
+B|La larga marcha|1979|tensión,política,conducta humana
+B|El misterio de Salem's Lot|1975|tensión,tradición,misterio
+B|La zona muerta|1979|política,tensión,poco convencional
+B|22/11/63|2011|política,intimidad,tensión
+B|Doctor Sueño|2013|tensión,misterio,familia
 B|Holly|2023|crimen,tensión,conducta humana
 B|El instituto|2019|tensión,tecnología,familia
+B|Quien pierde paga|2015|crimen,tensión,obsesión
 B|La sombra de la sirena|2011|crimen,investigación,misterio
 B|Los cien años de Lenni y Margot|2020|intimidad,melancolía,calma
+B|El abuelo que saltó por la ventana y se largó|2009|humor negro,poco convencional,calma
 B|La analfabeta que era un genio de los números|2013|humor negro,política,clase social
 B|El hombre que perseguía su sombra|2016|crimen,tensión,investigación
 B|Eleanor Oliphant está perfectamente|2017|intimidad,melancolía,incomodidad
+B|La campana de cristal|1963|melancolía,identidad,alienación
+B|La mujer eunuco|1970|intimidad,política,identidad
+B|Sobre la fotografía|1977|medios,arte,filosofía
 B|Cómo mueren las democracias|2018|política,investigación,conducta humana
+B|Pensar rápido, pensar despacio|2011|conducta humana,filosofía,trabajo
 B|Antifrágil|2012|conducta humana,filosofía,trabajo
 B|Sapiens|2011|tradición,investigación,conducta humana
 B|21 lecciones para el siglo XXI|2018|tecnología,política,filosofía
 B|El infinito en un junco|2019|arte,tradición,investigación
 B|Fariña|2015|crimen,política,investigación
+B|La vida secreta de las plantas|1973|asombro,investigación,filosofía
 B|La utilidad de lo inútil|2013|arte,filosofía,calma
 B|Elogio de la lentitud|2004|calma,filosofía,trabajo
+B|El arte de la guerra|1905|política,tensión,filosofía
+B|El libro de los cinco anillos|1645|tradición,filosofía,trabajo
+B|Hagakure|1716|tradición,filosofía,tensión
+B|El príncipe|1532|política,tensión,filosofía
+B|Utopía|1516|política,poco convencional,filosofía
+B|Elogio de la locura|1511|sátira,filosofía,tradición
+B|El contrato social|1762|política,filosofía,tradición
+B|El espíritu de las leyes|1748|política,filosofía,tradición
+B|La riqueza de las naciones|1776|trabajo,política,filosofía
+B|Crítica de la razón pura|1781|filosofía,investigación,arte
+B|Fundamentación de la metafísica de las costumbres|1785|filosofía,conducta humana,tradición
+B|Así habló Zaratustra|1883|filosofía,poco convencional,arte
+B|La genealogía de la moral|1887|filosofía,conducta humana,tradición
+B|Ser y tiempo|1927|filosofía,poco convencional,identidad
+B|El ser y la nada|1943|filosofía,alienación,identidad
+B|La náusea|1938|alienación,filosofía,poco convencional
+B|Los caminos de la libertad|1945|política,filosofía,intimidad
+B|El mito de Sísifo|1942|filosofía,melancolía,tensión
+B|El hombre rebelde|1951|política,filosofía,tensión
 B|La caída|1956|identidad,filosofía,humor negro
+B|Vigilar y castigar|1975|política,filosofía,conducta humana
+B|Historia de la sexualidad|1976|identidad,política,filosofía
+B|Las palabras y las cosas|1966|poco convencional,filosofía,tradición
+B|El orden del discurso|1970|medios,política,filosofía
+B|La sociedad del espectáculo|1967|medios,política,sátira
+B|El sistema de los objetos|1968|clase social,medios,filosofía
 B|Amor líquido|2003|intimidad,filosofía,clase social
 B|Vida de consumo|2007|clase social,medios,filosofía
 B|El capital en el siglo XXI|2013|clase social,política,investigación
 B|Por qué fracasan los países|2012|política,clase social,investigación
+B|Armas, gérmenes y acero|1997|investigación,tradición,política
+B|El gen egoísta|1976|investigación,conducta humana,filosofía
+B|El relojero ciego|1986|investigación,filosofía,asombro
 B|Breves respuestas a las grandes preguntas|2018|investigación,filosofía,asombro
+B|El universo en una cáscara de nuez|2001|asombro,investigación,filosofía
 B|Siete breves lecciones de física|2014|asombro,investigación,calma
+B|Un punto azul pálido|1994|asombro,investigación,filosofía
+B|El mundo y sus demonios|1995|investigación,filosofía,política
+B|El hombre que confundió a su mujer con un sombrero|1985|conducta humana,misterio,arte
+B|Musicofilia|2007|arte,conducta humana,asombro
 B|Alucinaciones|2012|conducta humana,misterio,arte
 B|Pensar con las manos|2009|trabajo,arte,filosofía
 B|El instante eterno|2001|filosofía,arte,intimidad
+B|Mientras escribo|2000|trabajo,arte,identidad
+B|Los cuadernos de Malte Laurids Brigge|1910|alienación,arte,intimidad
+B|Elegías de Duino|1923|arte,melancolía,filosofía
+B|La educación sentimental|1869|intimidad,clase social,melancolía
 B|Madame Bovary|1856|intimidad,clase social,sátira
 B|Salambó|1862|tradición,tensión,arte
 B|Bel Ami|1885|clase social,sátira,identidad
 B|Germinal|1885|clase social,trabajo,política
 B|Naná|1880|clase social,medios,sátira
+B|La taberna|1877|clase social,melancolía,tensión
+B|La bestia humana|1890|crimen,tensión,clase social
+B|El vientre de París|1873|clase social,tradición,humor negro
+B|En busca del tiempo perdido|1913|melancolía,arte,intimidad
 B|Poeta en Nueva York|1940|arte,alienación,tensión
 B|La casa de Bernarda Alba|1945|familia,tensión,tradición
 B|Mariana Pineda|1927|política,tradición,arte
