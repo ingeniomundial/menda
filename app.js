@@ -1558,22 +1558,29 @@ function signal(name, texts) {
 /* ---------- leer fuera de casa: sin pedirle a nadie que cree una app ---------- */
 const PROXIES = [
   u => 'https://api.allorigins.win/raw?url=' + E(u),
-  u => 'https://cors.eu.org/' + u,
-  u => 'https://proxy.corsfix.com/?' + u
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + E(u),
+  u => 'https://proxy.corsfix.com/?' + u,
+  u => 'https://cors.eu.org/' + u
 ];
 const wait = ms => new Promise(r => setTimeout(r, ms));
+async function once(url, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, {cache: 'no-store', signal: c.signal}); }
+  finally { clearTimeout(t); }
+}
 async function fetchText(url) {
-  for (const p of PROXIES) {
-    for (let i = 0; i < 2; i++) {
+  for (let round = 0; round < 3; round++) {
+    for (const p of PROXIES) {
       try {
-        const r = await fetch(p(url), {cache: 'no-store'});
-        if (r.ok) {
-          const t = await r.text();
-          if (t && t.length > 120 && !/^\s*<(!doctype|html)/i.test(t)) return t;
-        }
+        const r = await once(p(url), 14000);
+        if (!r.ok) continue;
+        const t = await r.text();
+        if (t && t.length > 120 && !/^\s*<(!doctype|html)/i.test(t)) return t;
       } catch (e) {}
-      await wait(500);
+      await wait(400);
     }
+    await wait(900);
   }
   throw Error('no he podido llegar');
 }
