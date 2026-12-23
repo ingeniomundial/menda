@@ -1554,7 +1554,8 @@ function profile(kind) {
   return p;
 }
 const score = (x, p) => x.g.reduce((s, g) => s + (p[g] || 0), 0) / Math.sqrt(x.g.length || 1);
-const ranked = (kind, p) => ofKind(kind).filter(x => !(x.id in S.r)).sort((a, b) => (score(b, p) - score(a, p)) || (b.y - a.y));
+const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : 0;
+const ranked = (kind, p) => ofKind(kind).filter(x => !(x.id in S.r)).sort((a, b) => ((score(b, p) + fresh(b, kind)) - (score(a, p) + fresh(a, kind))) || (b.y - a.y));
 const why = (x, p) => {
   const t = x.g.filter(g => p[g] > 0).sort((a, b) => p[b] - p[a]).slice(0, 2);
   return t.length ? 'Porque tiras hacia ' + esc(t.join(' y ')) + '.' : 'Un punto de partida: aún no sé si va contigo.';
