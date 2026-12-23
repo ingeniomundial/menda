@@ -1686,7 +1686,7 @@ async function importYouTube(link) {
   else if (ch) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + ch[1];
   else if (handle) {
     try {
-      const page = await fetchText('https://www.youtube.com/@' + handle[1]);
+      const page = await fetchText('https://www.youtube.com/@' + handle[1], true);
       const id = page.match(/"channelId":"(UC[A-Za-z0-9_-]{10,})"/) || page.match(/channel_id=(UC[A-Za-z0-9_-]{10,})/);
       if (id) feed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + id[1];
     } catch (e) {}
