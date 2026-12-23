@@ -959,6 +959,8 @@ if (!Array.isArray(S.extra)) S.extra = [];
 if (!S.r || typeof S.r !== 'object') S.r = {};
 if (!Array.isArray(S.saved)) S.saved = [];
 if (!S.img || typeof S.img !== 'object') S.img = {};
+/* v2: las portadas se emparejan por titulo exacto; se tiran las guardadas antes. */
+if (!S.v || S.v < 2) { S.img = {}; S.v = 2; try { save(); } catch (e) {} }
 
 const save = () => { try { localStorage.menda2 = JSON.stringify(S); } catch (e) {} };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
@@ -1006,32 +1008,58 @@ const noCover = new Set();
 const queue = [];
 let inflight = 0;
 
+const normT = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const simT = (a, b) => {
+  const A = new Set(normT(a).split(' ').filter(Boolean)), B = new Set(normT(b).split(' ').filter(Boolean));
+  if (!A.size || !B.size) return 0;
+  let n = 0; A.forEach(w => { if (B.has(w)) n++; });
+  return n / B.size;
+};
+const sameTitle = (a, b) => {
+  const A = normT(a), B = normT(b);
+  return !!A && (A === B || A.startsWith(B) || B.startsWith(A));
+};
+
+/* Portada solo si el título (y el año, cuando la fuente lo da) coincide.
+   Si no hay certeza, se devuelve null y la tarjeta se queda con su título. */
 async function cover(x) {
-  const t = E(x.t);
-  if (x.k === 'M' || x.k === 'P') {
-    const d = await J('https://itunes.apple.com/search?term=' + t + '&limit=1&entity=' + (x.k === 'M' ? 'album' : 'podcast'));
-    const u = d.results && d.results[0] && d.results[0].artworkUrl100;
-    return u ? String(u).replace('100x100', '600x600') : null;
-  }
+  const t = x.t;
   if (x.k === 'B') {
-    const d = await J('https://openlibrary.org/search.json?title=' + t + '&limit=1');
-    const i = d.docs && d.docs[0] && d.docs[0].cover_i;
-    return i ? 'https://covers.openlibrary.org/b/id/' + E(String(i)) + '-L.jpg' : null;
+    const d = await J('https://openlibrary.org/search.json?title=' + E(t) + '&limit=8&fields=title,cover_i,first_publish_year');
+    const hit = (d.docs || []).find(o => {
+      if (!o.cover_i) return false;
+      if (!sameTitle(o.title, t)) return false;
+      return !o.first_publish_year || Math.abs(o.first_publish_year - x.y) <= 1;
+    });
+    return hit ? 'https://covers.openlibrary.org/b/id/' + E(String(hit.cover_i)) + '-L.jpg' : null;
   }
   if (x.k === 'S') {
-    const d = await J('https://api.tvmaze.com/singlesearch/shows?q=' + t);
-    return (d && d.image && d.image.original) || null;
+    const d = await J('https://api.tvmaze.com/singlesearch/shows?q=' + E(t));
+    if (!d || !d.image || !d.image.original) return null;
+    return sameTitle(d.name, t) ? d.image.original : null;
   }
-  if (S.keys.tmdb) {
-    const d = await J('https://api.themoviedb.org/3/search/movie?api_key=' + E(S.keys.tmdb) + '&query=' + t + '&year=' + E(String(x.y)));
-    const m = d.results && d.results[0];
-    if (m && m.poster_path) return 'https://image.tmdb.org/t/p/w500' + m.poster_path;
+  if (x.k === 'M' || x.k === 'P') {
+    const d = await J('https://itunes.apple.com/search?term=' + E(t) + '&limit=5&entity=' + (x.k === 'M' ? 'album' : 'podcast'));
+    const hit = (d.results || []).find(o => {
+      if (!o.artworkUrl100) return false;
+      const nm = o.collectionName || o.trackName || '';
+      if (!sameTitle(nm, t) && simT(nm, t) < 0.6) return false;
+      if (x.k === 'M' && o.artistName && normT(t).indexOf(normT(o.artistName)) < 0) return false;
+      return true;
+    });
+    return hit ? String(hit.artworkUrl100).replace('100x100', '600x600') : null;
   }
-  const d = await J('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=' + E(x.t + ' ' + x.y + ' film') + '&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any');
-  const pages = (d.query && d.query.pages) || {};
-  const first = Object.values(pages)[0];
-  return (first && first.thumbnail && first.thumbnail.source) || null;
+  const d = await J('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch=' + E(t + ' ' + x.y + ' film') + '&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any');
+  const pages = Object.values((d.query && d.query.pages) || {});
+  const hit = pages.find(p => {
+    if (!p.thumbnail || !p.thumbnail.source) return false;
+    if (!sameTitle(p.title, t) && simT(p.title, t) < 0.6) return false;
+    const yrs = String(p.title || '').match(/\b(1[89]\d\d|20\d\d)\b/g);
+    return !yrs || yrs.some(y => Math.abs(+y - x.y) <= 1);
+  });
+  return hit ? hit.thumbnail.source : null;
 }
+
 const imgTag = (u, x) => '<img src="' + esc(u) + '" alt="' + esc(x.t) + '" loading="lazy" decoding="async">';
 
 function paint(id, url) {
