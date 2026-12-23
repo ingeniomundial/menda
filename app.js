@@ -382,19 +382,124 @@ D|Ugly Delicious|2018|tradición,investigación,arte
 D|Somebody Feed Phil|2018|calma,asombro,tradición
 D|Anthony Bourdain: Parts Unknown|2013|tradición,investigación,conducta humana
 D|Free Solo|2018|obsesión,asombro,tensión
+M|The Dark Side of the Moon Pink Floyd|1973|alienación,asombro,melancolía
 M|Wish You Were Here Pink Floyd|1975|melancolía,alienación,arte
+M|The Wall Pink Floyd|1979|alienación,arte,política
+M|Abbey Road The Beatles|1969|arte,calma,tradición
 M|Sgt. Pepper's Lonely Hearts Club Band The Beatles|1967|poco convencional,arte,asombro
 M|Highway 61 Revisited Bob Dylan|1965|poco convencional,política,arte
 M|Blood on the Tracks Bob Dylan|1975|melancolía,intimidad,identidad
 M|What's Going On Marvin Gaye|1971|política,clase social,arte
+M|Innervisions Stevie Wonder|1973|arte,identidad,asombro
 M|Songs in the Key of Life Stevie Wonder|1976|arte,asombro,familia
 M|A Love Supreme John Coltrane|1965|arte,filosofía,asombro
+M|Giant Steps John Coltrane|1960|arte,tensión,asombro
+M|Bitches Brew Miles Davis|1970|poco convencional,arte,tensión
+M|In a Silent Way Miles Davis|1969|calma,arte,asombro
 M|The Köln Concert Keith Jarrett|1975|calma,arte,intimidad
+M|Head Hunters Herbie Hancock|1973|arte,asombro,calma
+M|The Black Saint and the Sinner Lady Charles Mingus|1963|arte,tensión,filosofía
+M|Astral Weeks Van Morrison|1968|melancolía,asombro,intimidad
+M|Sunday at the Village Vanguard Bill Evans|1961|calma,arte,intimidad
 M|Such Sweet Thunder Duke Ellington|1957|arte,tradición,humor negro
+M|Pastel Blues Nina Simone|1965|melancolía,intimidad,tradición
 M|Otis Blue Otis Redding|1965|intimidad,arte,tradición
 M|I Never Loved a Man the Way I Love You Aretha Franklin|1967|intimidad,arte,identidad
+M|London Calling The Clash|1979|política,tensión,clase social
+M|Never Mind the Bollocks, Here's the Sex Pistols Sex Pistols|1977|tensión,sátira,política
+M|Unknown Pleasures Joy Division|1979|alienación,melancolía,tensión
+M|The Queen Is Dead The Smiths|1986|humor negro,melancolía,sátira
+M|Hatful of Hollow The Smiths|1984|melancolía,intimidad,humor negro
+M|Automatic for the People R.E.M.|1992|melancolía,intimidad,arte
+M|Nevermind Nirvana|1991|alienación,tensión,identidad
+M|In Utero Nirvana|1993|tensión,alienación,identidad
+M|Kid A Radiohead|2000|tecnología,alienación,poco convencional
+M|In Rainbows Radiohead|2007|intimidad,melancolía,arte
+M|A Moon Shaped Pool Radiohead|2016|melancolía,alienación,arte
+M|Heaven or Las Vegas Cocteau Twins|1990|asombro,arte,calma
+M|Spiderland Slint|1991|tensión,alienación,poco convencional
+M|Ágætis byrjun Sigur Rós|1999|asombro,calma,arte
+M|Homogenic Björk|1997|poco convencional,arte,identidad
+M|Vespertine Björk|2001|intimidad,arte,calma
+M|Blue Lines Massive Attack|1991|calma,intimidad,arte
+M|Maxinquaye Tricky|1995|alienación,tensión,intimidad
 M|Selected Ambient Works 85-92 Aphex Twin|1992|calma,tecnología,asombro
+M|Richard D. James Album Aphex Twin|1996|tecnología,poco convencional,tensión
+M|Syro Aphex Twin|2014|tecnología,poco convencional,arte
+M|Another Green World Brian Eno|1975|arte,asombro,calma
+M|Station to Station David Bowie|1976|arte,alienación,tensión
+M|The Rise and Fall of Ziggy Stardust and the Spiders from Mars David Bowie|1972|fantasía,arte,identidad
+M|Hounds of Love Kate Bush|1985|arte,poco convencional,intimidad
+M|Purple Rain Prince|1984|arte,identidad,asombro
+M|Sign o' the Times Prince|1987|arte,poco convencional,identidad
+M|Off the Wall Michael Jackson|1979|arte,calma,asombro
+M|Back to Black Amy Winehouse|2006|melancolía,intimidad,tradición
+M|good kid, m.A.A.d city Kendrick Lamar|2012|clase social,crimen,identidad
+M|My Beautiful Dark Twisted Fantasy Kanye West|2010|arte,identidad,asombro
+M|The College Dropout Kanye West|2004|arte,identidad,humor negro
+M|The Miseducation of Lauryn Hill Lauryn Hill|1998|identidad,familia,arte
+M|MTV Unplugged No. 2.0 Lauryn Hill|2002|intimidad,arte,filosofía
+M|Illmatic Nas|1994|crimen,clase social,identidad
+M|Enter the Wu-Tang (36 Chambers) Wu-Tang Clan|1993|crimen,arte,tensión
+M|Aquemini OutKast|1998|arte,poco convencional,identidad
+M|The Marshall Mathers LP Eminem|2000|tensión,humor negro,identidad
+M|Channel Orange Frank Ocean|2012|intimidad,melancolía,arte
+M|Demon Days Gorillaz|2005|sátira,tecnología,medios
+M|The Suburbs Arcade Fire|2010|melancolía,familia,clase social
+M|Is This It The Strokes|2001|calma,identidad,arte
+M|The Lonesome Crowded West Modest Mouse|1997|alienación,melancolía,poco convencional
+M|Pinkerton Weezer|1996|intimidad,incomodidad,melancolía
+M|Weezer (Blue Album) Weezer|1994|calma,humor negro,arte
+M|Either/Or Elliott Smith|1997|melancolía,intimidad,arte
+M|Carrie & Lowell Sufjan Stevens|2015|melancolía,familia,intimidad
+M|For Emma, Forever Ago Bon Iver|2007|melancolía,calma,intimidad
+M|Yankee Hotel Foxtrot Wilco|2002|poco convencional,melancolía,arte
+M|The Magnolia Electric Co. Songs: Ohia|2003|melancolía,intimidad,tradición
+M|Fleet Foxes Fleet Foxes|2008|tradición,calma,asombro
+M|Helplessness Blues Fleet Foxes|2011|melancolía,tradición,identidad
+M|I'm Wide Awake, It's Morning Bright Eyes|2005|política,melancolía,intimidad
+M|Have One on Me Joanna Newsom|2010|arte,tradición,intimidad
+M|To Be Kind Swans|2014|tensión,poco convencional,arte
+M|Untrue Burial|2007|alienación,melancolía,tecnología
+M|Untilted Autechre|2005|tecnología,poco convencional,tensión
+M|Cosmogramma Flying Lotus|2010|poco convencional,asombro,tecnología
+M|There Is Love in You Four Tet|2010|calma,arte,intimidad
+M|Moon Safari Air|1998|calma,asombro,intimidad
+M|Premiers Symptômes Air|1997|calma,arte,asombro
+M|Random Access Memories Daft Punk|2013|arte,asombro,medios
+M|Alive 2007 Daft Punk|2007|asombro,arte,tecnología
+M|Hurry Up, We're Dreaming M83|2011|asombro,melancolía,arte
+M|The Fat of the Land The Prodigy|1997|tensión,tecnología,arte
+M|Silent Shout The Knife|2006|tecnología,poco convencional,alienación
+M|The xx The xx|2009|intimidad,calma,melancolía
+M|In Waves Jamie xx|2024|calma,arte,melancolía
+M|Stranger in the Alps Phoebe Bridgers|2017|melancolía,intimidad,arte
+M|Pure Heroine Lorde|2013|identidad,melancolía,arte
+M|evermore Taylor Swift|2020|melancolía,tradición,intimidad
+M|Un Verano Sin Ti Bad Bunny|2022|calma,arte,asombro
+M|YHLQMDLG Bad Bunny|2020|arte,identidad,calma
+M|Motomami Rosalía|2022|poco convencional,arte,identidad
+M|El Madrileño C. Tangana|2021|tradición,arte,intimidad
+M|Descanso Dominical Mecano|1988|arte,melancolía,calma
+M|Bailar en la Cueva Jorge Drexler|2014|arte,identidad,calma
+M|Revés/Yo Soy Café Tacvba|1999|arte,poco convencional,asombro
+M|Signos Soda Stereo|1986|arte,tensión,identidad
+M|Bocanada Gustavo Cerati|1999|arte,melancolía,asombro
 M|El Amor Después del Amor Fito Páez|1992|intimidad,arte,calma
+M|Al Final de Este Viaje Silvio Rodríguez|1978|política,arte,intimidad
+M|Mañana Será Bonito Karol G|2023|calma,arte,identidad
+M|Fijación Oral, Vol. 1 Shakira|2005|arte,identidad,calma
+M|Limón y Sal Julieta Venegas|2006|intimidad,arte,calma
+M|Hasta la Raíz Natalia Lafourcade|2015|tradición,intimidad,arte
+M|Entren Los Que Quieran Calle 13|2010|política,sátira,clase social
+M|Residente Residente|2017|política,identidad,arte
+M|Libertinaje Bersuit Vergarabat|1998|tensión,sátira,clase social
+M|MAGDALENE FKA twigs|2019|intimidad,arte,identidad
+M|LP1 FKA twigs|2014|intimidad,poco convencional,arte
+M|Overgrown James Blake|2013|intimidad,calma,melancolía
+M|Oil of Every Pearl's Un-Insides SOPHIE|2018|poco convencional,tecnología,arte
+M|Art Angels Grimes|2015|arte,poco convencional,asombro
+M|When We All Fall Asleep, Where Do We Go? Billie Eilish|2019|melancolía,alienación,arte
 B|Cien años de soledad|1967|familia,tradición,asombro
 B|El amor en los tiempos del cólera|1985|intimidad,melancolía,tradición
 B|Crónica de una muerte anunciada|1981|crimen,conducta humana,tradición
