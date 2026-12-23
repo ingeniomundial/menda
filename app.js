@@ -1075,15 +1075,24 @@ function paint(id, url) {
     el.innerHTML = imgTag(url, x);
   });
 }
+const tries = {};
 function pump() {
-  while (inflight < 3 && queue.length) {
+  while (inflight < 2 && queue.length) {
     const id = queue.shift();
     if (S.img[id] || noCover.has(id)) continue;
     inflight++;
     const x = get(id);
     Promise.resolve(x ? cover(x) : null).then(u => {
-      if (u) { S.img[id] = u; save(); paint(id, u); } else { noCover.add(id); }
-    }).catch(() => { noCover.add(id); }).then(() => { inflight--; pump(); });
+      if (u) { S.img[id] = u; save(); paint(id, u); }
+      else { noCover.add(id); }
+    }).catch(() => {
+      tries[id] = (tries[id] || 0) + 1;
+      if (tries[id] < 3) queue.push(id);
+      else noCover.add(id);
+    }).then(() => {
+      inflight--;
+      setTimeout(pump, 250);
+    });
   }
 }
 function observeCovers() {
