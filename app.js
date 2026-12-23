@@ -1683,10 +1683,22 @@ function fitArts() {
   });
 }
 const ACTIONS = [['love','Me encanta'],['like','Me gusta'],['no','No me interesa'],['seen','Ya lo conozco'],['hide','Menos así'],['save','']];
-const card = (x, p) => '<article>' + art(x) + '<div class="info"><span class="tag">' + esc(kindName(x.k)) + '</span><b>' + esc(x.t) + '</b><br><small>' + (x.a ? esc(x.a) + ' · ' : '') + x.y + '</small>' + (why(x, p) ? '<p>' + why(x, p) + '</p>' : '') + '<div class="acts">' +
+const card = (x, p, w) => '<article>' + art(x) + '<div class="info"><span class="tag">' + esc(kindName(x.k)) + '</span><b>' + esc(x.t) + '</b><br><small>' + (x.a ? esc(x.a) + ' · ' : '') + x.y + '</small>' + (w ? '<p>' + w + '</p>' : '') + '<div class="acts">' +
   ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + (a === 'save' ? (S.saved.includes(x.id) ? 'Quitar' : 'Guardar') : n) + '</button>').join('') +
   '</div></div></article>';
-const grid = (l, p) => l.length ? '<div class="grid">' + l.map(x => card(x, p)).join('') + '</div>' : '<p>Aquí no hay nada todavía.</p>';
+/* la frase solo se pinta si no esta ya en una ficha vecina: nada de repetir en pantalla */
+function withWhy(list, p) {
+  const recent = [];
+  return list.map(x => {
+    let w = why(x, p);
+    if (!w) return card(x, p, '');
+    if (recent.indexOf(w) >= 0) return card(x, p, '');
+    recent.push(w);
+    if (recent.length > 4) recent.shift();
+    return card(x, p, w);
+  }).join('');
+}
+const grid = (l, p) => l.length ? '<div class="grid">' + withWhy(l, p) + '</div>' : '<p>Aquí no hay nada todavía.</p>';
 const chips = () => '<div class="chips"><button data-k="" aria-pressed="' + (S.k === '') + '">Todo</button>' +
   KINDS.map(k => '<button data-k="' + k + '" aria-pressed="' + (S.k === k) + '">' + KIND[k] + '</button>').join('') + '</div>';
 const field = (k, n) => '<label class="field">' + esc(n) + '<br><input type="password" autocomplete="off" spellcheck="false" data-key="' + k + '" value="' + esc(S.keys[k] || '') + '"></label>';
@@ -1718,7 +1730,7 @@ function render() {
     if (S.k) body = '<h2>Para ti</h2>' + grid(ranked(S.k, p).slice(0, 12), p);
     else body = KINDS.map(k => {
       const l = ranked(k, p).slice(0, 4);
-      return l.length ? '<h2>' + KIND[k] + '</h2><div class="grid">' + l.map(x => card(x, p)).join('') + '</div>' : '';
+      return l.length ? '<h2>' + KIND[k] + '</h2><div class="grid">' + withWhy(l, p) + '</div>' : '';
     }).join('');
     const surprisePool = ofKind(S.k);
     const sx = surprisePool[spin % (surprisePool.length || 1)];
