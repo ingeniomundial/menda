@@ -1646,6 +1646,11 @@ async function letterboxd(file) {
 let view = 'Inicio', note = '', q = '', spin = 0, pick = null;
 
 document.addEventListener('click', e => {
+  const cf = e.target.closest('.cf');
+  if (cf) {
+    if (cf.dataset.ok && pick != null) { S.r[pick] = 'like'; S.duel++; }
+    pick = null; save(); render(); return;
+  }
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
@@ -1661,8 +1666,6 @@ document.addEventListener('click', e => {
     else if (S.r[id] === d.a) delete S.r[id];
     else S.r[id] = d.a;
   }
-  if ('ok' in d && pick != null) { S.r[pick] = 'like'; S.duel++; pick = null; save(); return render(); }
-  if ('no' in d) { pick = null; save(); return render(); }
   if (d.duel) {
     if (d.duel === 'no') { S.duel++; pick = null; }
     else pick = (+d.duel === pick) ? pick : +d.duel;
