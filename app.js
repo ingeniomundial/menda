@@ -1566,14 +1566,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function once(url, ms) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
-  try { return await fetch(url, {cache: 'no-store', signal: c.signal}); }
+  try { return await fetch(url, {signal: c.signal}); }
   finally { clearTimeout(t); }
 }
 async function fetchText(url) {
-  for (let round = 0; round < 3; round++) {
+  for (let round = 0; round < 2; round++) {
     for (const p of PROXIES) {
       try {
-        const r = await once(p(url), 14000);
+        const r = await once(p(url), round === 0 ? 22000 : 12000);
         if (!r.ok) continue;
         const t = await r.text();
         if (t && t.length > 120 && !/^\s*<(!doctype|html)/i.test(t)) return t;
