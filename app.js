@@ -35,6 +35,227 @@ B|Bullshit Jobs|2018|trabajo,clase social,sátira,conducta humana
 P|Serial|2014|investigación,crimen,misterio
 P|Radiolab|2002|asombro,investigación,filosofía
 P|Search Engine|2023|tecnología,investigación,conducta humana
+F|Cría cuervos|1976|familia,intimidad,política
+F|Volver|2006|familia,intimidad,crimen
+F|La comunidad|2000|humor negro,sátira,crimen
+F|El verdugo|1963|humor negro,clase social,sátira
+F|Viridiana|1961|sátira,filosofía,tradición
+F|Los olvidados|1950|clase social,crimen,tensión
+F|Y tu mamá también|2001|intimidad,identidad,clase social
+F|Amores perros|2000|crimen,tensión,clase social
+F|Biutiful|2010|clase social,melancolía,intimidad
+F|El bola|2000|clase social,familia,tensión
+F|El desconocido|2015|tensión,crimen,familia
+F|The Godfather|1972|familia,crimen,tradición
+F|The Godfather Part II|1974|familia,crimen,identidad
+F|Apocalypse Now|1979|tensión,política,obsesión
+F|Taxi Driver|1976|alienación,obsesión,intimidad
+F|Raging Bull|1980|obsesión,tensión,intimidad
+F|Goodfellas|1990|crimen,clase social,obsesión
+F|2001: A Space Odyssey|1968|tecnología,asombro,filosofía
+F|A Clockwork Orange|1971|política,poco convencional,conducta humana
+F|Barry Lyndon|1975|clase social,sátira,tradición
+F|Eyes Wide Shut|1999|intimidad,misterio,obsesión
+F|Rear Window|1954|tensión,misterio,medios
+F|North by Northwest|1959|tensión,misterio,humor negro
+F|Citizen Kane|1941|medios,obsesión,identidad
+F|Some Like It Hot|1959|humor negro,sátira,identidad
+F|The Apartment|1960|trabajo,intimidad,sátira
+F|12 Angry Men|1957|tensión,conducta humana,clase social
+F|To Kill a Mockingbird|1962|clase social,conducta humana,familia
+F|Once Upon a Time in the West|1968|tensión,tradición,asombro
+F|The Good, the Bad and the Ugly|1966|tensión,humor negro,tradición
+F|Blade Runner|1982|tecnología,identidad,melancolía
+F|Mad Max: Fury Road|2015|tensión,asombro,política
+F|Die Hard|1988|tensión,humor negro
+F|Fight Club|1999|alienación,identidad,sátira
+F|The Matrix|1999|tecnología,identidad,filosofía
+F|Inception|2010|misterio,tecnología,asombro
+F|Pulp Fiction|1994|crimen,humor negro,poco convencional
+F|Reservoir Dogs|1992|crimen,tensión,humor negro
+F|Jackie Brown|1997|crimen,humor negro,identidad
+F|Kill Bill: Vol. 1|2003|tensión,arte,poco convencional
+F|Inglourious Basterds|2009|tensión,humor negro,política
+F|Once Upon a Time in Hollywood|2019|medios,melancolía,humor negro
+F|No Country for Old Men|2007|tensión,crimen,filosofía
+F|Fargo|1996|crimen,humor negro,tensión
+F|The Big Lebowski|1998|humor negro,poco convencional,calma
+F|Barton Fink|1991|arte,humor negro,alienación
+F|A Serious Man|2009|filosofía,humor negro,familia
+F|Inside Llewyn Davis|2013|melancolía,arte,trabajo
+F|There Will Be Blood|2007|obsesión,política,tensión
+F|Boogie Nights|1997|medios,clase social,obsesión
+F|Phantom Thread|2017|arte,intimidad,obsesión
+F|Punch-Drunk Love|2002|intimidad,melancolía,poco convencional
+F|Blue Velvet|1986|misterio,poco convencional,tensión
+F|Eraserhead|1977|poco convencional,tensión,alienación
+F|In the Mood for Love|2000|intimidad,melancolía,arte
+F|Chungking Express|1994|intimidad,melancolía,poco convencional
+F|Memories of Murder|2003|crimen,investigación,tensión
+F|The Handmaiden|2016|intimidad,identidad,misterio
+F|Decision to Leave|2022|misterio,intimidad,crimen
+F|Secret Sunshine|2007|melancolía,familia,filosofía
+F|Still Walking|2008|familia,tradición,melancolía
+F|Drive My Car|2021|intimidad,arte,melancolía
+F|Perfect Days|2023|calma,trabajo,melancolía
+F|Seven Samurai|1954|tensión,tradición,conducta humana
+F|Rashomon|1950|misterio,poco convencional,conducta humana
+F|Ikiru|1952|trabajo,filosofía,melancolía
+F|Tokyo Story|1953|familia,tradición,melancolía
+F|Late Spring|1949|familia,tradición,intimidad
+F|Woman in the Dunes|1964|poco convencional,alienación,tensión
+F|Kagemusha|1980|política,tradición,tensión
+F|Princess Mononoke|1997|fantasía,política,tradición
+F|My Neighbor Totoro|1988|familia,fantasía,calma
+F|Grave of the Fireflies|1988|familia,tensión,melancolía
+F|Ghost in the Shell|1995|tecnología,identidad,filosofía
+F|Perfect Blue|1997|identidad,tensión,medios
+F|Your Name|2016|intimidad,fantasía,asombro
+F|Weathering with You|2019|intimidad,fantasía,asombro
+F|The Wind Rises|2013|arte,trabajo,melancolía
+F|The 400 Blows|1959|familia,identidad,melancolía
+F|Le Samouraï|1967|crimen,calma,alienación
+F|Rififi|1955|crimen,tensión,arte
+F|Army of Shadows|1969|política,tensión,tradición
+F|The Wages of Fear|1953|tensión,clase social,obsesión
+F|Diabolique|1955|misterio,tensión,crimen
+F|Playtime|1967|poco convencional,sátira,arte
+F|Mon Oncle|1958|humor negro,sátira,tradición
+F|The Discreet Charm of the Bourgeoisie|1972|sátira,poco convencional,clase social
+F|Belle de Jour|1967|intimidad,identidad,poco convencional
+F|The Intouchables|2011|humor negro,clase social,intimidad
+F|La Haine|1995|clase social,política,tensión
+F|Portrait of a Lady on Fire|2019|intimidad,arte,identidad
+F|Titane|2021|poco convencional,tensión,identidad
+F|Enter the Void|2009|poco convencional,asombro,alienación
+F|The City of Lost Children|1995|fantasía,poco convencional,misterio
+F|Au Revoir les Enfants|1987|familia,política,intimidad
+F|The Piano Teacher|2001|intimidad,obsesión,arte
+F|Blue Is the Warmest Colour|2013|intimidad,identidad,melancolía
+F|Amour|2012|intimidad,familia,melancolía
+F|8½|1963|arte,poco convencional,identidad
+F|La Dolce Vita|1960|medios,sátira,clase social
+F|La Strada|1954|melancolía,tradición,intimidad
+F|Nights of Cabiria|1957|melancolía,intimidad,tradición
+F|Bicycle Thieves|1948|clase social,familia,tensión
+F|Umberto D.|1952|clase social,melancolía,familia
+F|The Leopard|1963|tradición,política,clase social
+F|Investigation of a Citizen Above Suspicion|1970|política,crimen,sátira
+F|The Conformist|1970|política,identidad,arte
+F|Suspiria|1977|tensión,arte,poco convencional
+F|Deep Red|1975|crimen,misterio,tensión
+F|The Great Beauty|2013|arte,melancolía,sátira
+F|Life Is Beautiful|1997|familia,humor negro,tensión
+F|Il Divo|2008|política,crimen,sátira
+F|A Special Day|1977|intimidad,política,familia
+F|Nosferatu|1922|tensión,fantasía,misterio
+F|The Cabinet of Dr. Caligari|1920|poco convencional,misterio,fantasía
+F|Wings of Desire|1987|filosofía,melancolía,intimidad
+F|Aguirre, the Wrath of God|1972|obsesión,asombro,tensión
+F|Fitzcarraldo|1982|obsesión,arte,asombro
+F|The Lives of Others|2006|política,tensión,conducta humana
+F|Good Bye, Lenin!|2003|humor negro,política,familia
+F|Run Lola Run|1998|tensión,poco convencional,tecnología
+F|The White Ribbon|2009|política,tradición,misterio
+F|Another Round|2020|trabajo,intimidad,humor negro
+F|The Seventh Seal|1957|filosofía,tradición,misterio
+F|Scenes from a Marriage|1973|intimidad,familia,tensión
+F|Cries and Whispers|1972|intimidad,familia,arte
+F|Autumn Sonata|1978|familia,intimidad,arte
+F|The Cranes Are Flying|1957|tensión,intimidad,política
+F|Son of Saul|2015|tensión,política,arte
+F|The Turin Horse|2011|poco convencional,melancolía,filosofía
+F|Werckmeister Harmonies|2000|poco convencional,filosofía,misterio
+F|The Long Good Friday|1980|crimen,política,tensión
+F|Sexy Beast|2000|crimen,tensión,humor negro
+F|Trainspotting|1996|alienación,clase social,humor negro
+F|Shallow Grave|1994|crimen,humor negro,tensión
+F|28 Days Later|2002|tensión,tecnología,misterio
+F|Hot Fuzz|2007|humor negro,sátira,crimen
+F|Shaun of the Dead|2004|humor negro,tensión,sátira
+F|The Lobster|2015|sátira,poco convencional,intimidad
+F|Kill List|2011|tensión,misterio,poco convencional
+F|A Field in England|2013|poco convencional,misterio,arte
+F|The Florida Project|2017|clase social,familia,intimidad
+F|Frances Ha|2012|intimidad,identidad,humor negro
+F|Marriage Story|2019|familia,intimidad,tensión
+F|La La Land|2016|arte,melancolía,intimidad
+F|Get Out|2017|tensión,sátira,clase social
+F|Midsommar|2019|tensión,tradición,poco convencional
+F|Everything Everywhere All at Once|2022|poco convencional,familia,asombro
+F|Uncut Gems|2019|tensión,obsesión,crimen
+F|Good Time|2017|tensión,crimen,alienación
+F|Call Me by Your Name|2017|intimidad,identidad,arte
+F|Aftersun|2022|familia,melancolía,intimidad
+F|The Zone of Interest|2023|política,tensión,arte
+F|Anatomy of a Fall|2023|crimen,familia,misterio
+F|Snowpiercer|2013|clase social,tensión,tecnología
+F|Okja|2017|sátira,clase social,familia
+F|Children of Men|2006|política,tensión,asombro
+F|The Lord of the Rings: The Fellowship of the Ring|2001|fantasía,asombro,tradición
+F|The Lord of the Rings: The Return of the King|2003|fantasía,tensión,asombro
+F|Harry Potter and the Prisoner of Azkaban|2004|fantasía,familia,misterio
+F|The Social Network|2010|tecnología,trabajo,medios
+F|Moneyball|2011|trabajo,obsesión,investigación
+F|All the President's Men|1976|investigación,medios,política
+F|Michael Clayton|2007|trabajo,crimen,tensión
+F|Margin Call|2011|trabajo,clase social,tensión
+F|The Big Short|2015|sátira,clase social,trabajo
+F|Glengarry Glen Ross|1992|trabajo,tensión,sátira
+F|Broadcast News|1987|medios,trabajo,intimidad
+F|Being John Malkovich|1999|poco convencional,identidad,arte
+F|Eternal Sunshine of the Spotless Mind|2004|intimidad,identidad,melancolía
+F|The Truman Show|1998|medios,identidad,sátira
+F|Gone Girl|2014|medios,crimen,misterio
+F|Sicario|2015|tensión,política,crimen
+F|Nocturnal Animals|2016|arte,tensión,intimidad
+F|American Psycho|2000|sátira,identidad,crimen
+F|Donnie Darko|2001|poco convencional,misterio,identidad
+F|Requiem for a Dream|2000|obsesión,alienación,tensión
+F|Boyhood|2014|familia,melancolía,identidad
+F|Before Sunrise|1995|intimidad,melancolía,arte
+F|Before Sunset|2004|intimidad,melancolía,arte
+F|Before Midnight|2013|intimidad,familia,tensión
+F|Lost in Translation|2003|alienación,intimidad,melancolía
+F|Moonrise Kingdom|2012|fantasía,familia,humor negro
+F|The Grand Budapest Hotel|2014|humor negro,arte,sátira
+F|The Royal Tenenbaums|2001|familia,humor negro,melancolía
+F|Asteroid City|2023|poco convencional,arte,medios
+F|Toy Story|1995|familia,asombro,identidad
+F|Finding Nemo|2003|familia,asombro,tensión
+F|The Incredibles|2004|familia,tensión,humor negro
+F|Inside Out|2015|identidad,familia,filosofía
+F|Shrek|2001|sátira,fantasía,humor negro
+F|The Lion King|1994|familia,tradición,tensión
+F|Spider-Man: Into the Spider-Verse|2018|identidad,asombro,familia
+F|Waltz with Bashir|2008|política,tensión,arte
+F|The Triplets of Belleville|2003|poco convencional,humor negro,arte
+F|Elite Squad|2007|crimen,política,tensión
+F|Bacurau|2019|política,poco convencional,tensión
+F|A Separation|2011|familia,clase social,tensión
+F|About Elly|2009|misterio,familia,tensión
+F|Taste of Cherry|1997|filosofía,calma,melancolía
+F|The Wind Will Carry Us|1999|calma,filosofía,tradición
+F|Theeb|2014|tensión,tradición,asombro
+F|Wadjda|2012|familia,tradición,identidad
+F|Paradise Now|2005|política,tensión,intimidad
+F|Incendies|2010|familia,política,tensión
+F|Mommy|2014|familia,intimidad,tensión
+F|Laurence Anyways|2012|identidad,intimidad,arte
+F|C.R.A.Z.Y.|2005|familia,identidad,tradición
+F|4 Months, 3 Weeks and 2 Days|2007|tensión,política,intimidad
+F|The Death of Mr. Lazarescu|2005|clase social,humor negro,melancolía
+F|Sieranevada|2016|familia,humor negro,poco convencional
+F|Tokyo Godfathers|2003|familia,humor negro,calma
+F|Millennium Actress|2001|arte,melancolía,medios
+F|Wolf Children|2012|familia,fantasía,melancolía
+F|The Tale of the Princess Kaguya|2013|tradición,fantasía,arte
+F|Only Yesterday|1991|melancolía,intimidad,tradición
+F|Kiki's Delivery Service|1989|familia,calma,fantasía
+F|Whisper of the Heart|1995|arte,intimidad,melancolía
+F|The Boy and the Heron|2023|fantasía,familia,misterio
+F|Suzume|2022|asombro,intimidad,fantasía
+F|Tampopo|1985|humor negro,tradición,arte
 S|The Sopranos|1999|familia,crimen,conducta humana
 S|The Wire|2002|crimen,clase social,política
 S|Breaking Bad|2008|crimen,tensión,identidad
@@ -155,6 +376,12 @@ S|The West Wing|1999|política,trabajo,filosofía
 S|Band of Brothers|2001|tensión,tradición,conducta humana
 S|Generation Kill|2008|tensión,política,conducta humana
 S|The Pacific|2010|tensión,tradición,conducta humana
+D|The Mechanical Universe|1985|tecnología,filosofía,asombro
+D|Chef's Table|2015|arte,trabajo,obsesión
+D|Ugly Delicious|2018|tradición,investigación,arte
+D|Somebody Feed Phil|2018|calma,asombro,tradición
+D|Anthony Bourdain: Parts Unknown|2013|tradición,investigación,conducta humana
+D|Free Solo|2018|obsesión,asombro,tensión
 M|Wish You Were Here Pink Floyd|1975|melancolía,alienación,arte
 M|Sgt. Pepper's Lonely Hearts Club Band The Beatles|1967|poco convencional,arte,asombro
 M|Highway 61 Revisited Bob Dylan|1965|poco convencional,política,arte
@@ -299,7 +526,86 @@ B|Veinte poemas de amor y una canción desesperada|1924|intimidad,arte,melancol�
 B|España en el corazón|1937|política,tensión,arte
 B|La Araucana|1569|tradición,política,arte
 B|Os Lusíadas|1572|tradición,asombro,política
-B|Kokoro|1914|alienación,identidad,melancolía`;
+B|Kokoro|1914|alienación,identidad,melancolía
+D|Grizzly Man|2005|conducta humana,obsesión,asombro
+D|Hoop Dreams|1994|clase social,trabajo,asombro
+D|The Fog of War|2003|política,investigación,conducta humana
+D|Citizenfour|2014|política,tecnología,medios
+D|Bowling for Columbine|2002|política,sátira,conducta humana
+D|Fahrenheit 9/11|2004|política,sátira,medios
+D|Sicko|2007|política,sátira,clase social
+D|The Social Dilemma|2020|tecnología,medios,conducta humana
+D|Jiro Dreams of Sushi|2011|trabajo,arte,obsesión
+D|Searching for Sugar Man|2012|arte,misterio,melancolía
+D|Exit Through the Gift Shop|2010|arte,medios,sátira
+D|Capturing the Friedmans|2003|familia,crimen,conducta humana
+D|Making a Murderer|2015|crimen,investigación,política
+D|Wild Wild Country|2018|política,conducta humana,medios
+D|Tiger King|2020|conducta humana,medios,poco convencional
+D|Don't F**k with Cats|2019|crimen,investigación,medios
+D|Three Identical Strangers|2018|identidad,misterio,conducta humana
+D|Touching the Void|2003|tensión,obsesión,asombro
+D|The Dawn Wall|2017|obsesión,trabajo,asombro
+D|Cartel Land|2015|crimen,política,tensión
+D|City of Ghosts|2017|política,medios,tensión
+D|Last Men in Aleppo|2017|tensión,política,conducta humana
+D|For Sama|2019|familia,política,tensión
+D|Crip Camp|2020|política,identidad,familia
+D|I Am Not Your Negro|2016|política,medios,identidad
+D|O.J.: Made in America|2016|crimen,medios,clase social
+D|Sans Soleil|1983|medios,arte,poco convencional
+D|Koyaanisqatsi|1982|asombro,tecnología,arte
+D|Grey Gardens|1975|familia,conducta humana,melancolía
+D|Paris Is Burning|1990|identidad,clase social,arte
+D|The Look of Silence|2014|política,conducta humana,investigación
+D|Cameraperson|2016|medios,arte,conducta humana
+D|Fire of Love|2022|asombro,obsesión,intimidad
+D|20 Days in Mariupol|2023|tensión,política,medios
+D|American Factory|2019|trabajo,clase social,política
+D|Honeyland|2019|tradición,trabajo,calma
+D|Stories We Tell|2012|familia,misterio,medios
+D|When We Were Kings|1996|arte,identidad,medios
+D|The King of Kong|2007|obsesión,humor negro,conducta humana
+D|Anvil! The Story of Anvil|2008|arte,humor negro,melancolía
+D|Dig!|2004|arte,obsesión,medios
+D|Metallica: Some Kind of Monster|2004|arte,tensión,conducta humana
+D|Buena Vista Social Club|1999|tradición,arte,melancolía
+D|Ryuichi Sakamoto: Coda|2017|arte,calma,melancolía
+D|Kurt Cobain: Montage of Heck|2015|arte,melancolía,medios
+D|What Happened, Miss Simone?|2015|arte,política,identidad
+D|The Beatles: Get Back|2021|arte,trabajo,calma
+D|Summer of Soul|2021|arte,política,asombro
+D|20 Feet from Stardom|2013|arte,trabajo,identidad
+D|Stop Making Sense|1984|arte,tensión,asombro
+D|The Last Waltz|1978|arte,tradición,melancolía
+D|Woodstock|1970|arte,asombro,tradición
+D|Dont Look Back|1967|medios,arte,identidad
+D|Monterey Pop|1968|arte,asombro,tradición
+D|Man with a Movie Camera|1929|arte,poco convencional,asombro
+D|Nanook of the North|1922|tradición,asombro,medios
+D|Los Angeles Plays Itself|2003|medios,arte,investigación
+D|The Emperor's Naked Army Marches On|1987|política,conducta humana,poco convencional
+D|The War Game|1966|política,tensión,medios
+D|F for Fake|1973|medios,arte,poco convencional
+D|Gates of Heaven|1978|conducta humana,calma,poco convencional
+P|This American Life|1995|investigación,conducta humana,medios
+P|Planet Money|2008|trabajo,clase social,investigación
+P|The Memory Palace|2008|tradición,melancolía,investigación
+P|My Favorite Murder|2016|crimen,humor negro,conducta humana
+P|Stuff You Should Know|2008|investigación,conducta humana,calma
+P|Invisibilia|2015|conducta humana,investigación,poco convencional
+P|The History of Rome|2007|tradición,política,investigación
+P|Hardcore History|2006|tensión,tradición,investigación
+P|The Rest Is Politics|2022|política,medios,sátira
+P|Pod Save America|2017|política,sátira,medios
+P|WTF with Marc Maron|2009|humor negro,intimidad,medios
+P|Conan O'Brien Needs a Friend|2018|humor negro,intimidad,incomodidad
+P|SmartLess|2020|humor negro,medios,incomodidad
+P|Scriptnotes|2011|arte,trabajo,investigación
+P|Song Exploder|2014|arte,trabajo,intimidad
+P|Switched on Pop|2014|arte,medios,investigación
+P|Cocaine & Rhinestones|2017|arte,tradición,crimen
+P|The Teacher's Pet|2018|crimen,investigación,medios`;
 const C = CATALOG.split('\n').filter(Boolean).map((l, id) => {
   const p = l.split('|');
   return {id, k:p[0], t:p[1], y:+p[2], g:p[3].split(',')};
