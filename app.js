@@ -1857,16 +1857,14 @@ async function importLetterboxd(user) {
   S.keys.lb = u; save();
   progress('Leyendo Letterboxd…');
   const feeds = ['/rss/', '/films/rss/', '/films/diary/rss/'];
+  const got = await Promise.allSettled(feeds.map(f => fetchText('https://letterboxd.com/' + encodeURIComponent(u) + f)));
   let items = [];
   let ok = false;
-  for (const f of feeds) {
-    try {
-      const txt = await fetchText('https://letterboxd.com/' + encodeURIComponent(u) + f);
-      const doc = new DOMParser().parseFromString(txt, 'text/xml');
-      const got = Array.from(doc.getElementsByTagName('item'));
-      if (got.length) { ok = true; items = items.concat(got); }
-    } catch (e) {}
-    if (items.length >= 60) break;
+  for (const r of got) {
+    if (r.status !== 'fulfilled') continue;
+    const doc = new DOMParser().parseFromString(r.value, 'text/xml');
+    const its = Array.from(doc.getElementsByTagName('item'));
+    if (its.length) { ok = true; items = items.concat(its); }
   }
   if (!ok) return fail('No he podido leer Letterboxd para «' + u + '». Revisa el usuario o sube tu ratings.csv.');
   const seenIds = new Set();
