@@ -34,7 +34,272 @@ B|Never Let Me Go|2005|melancolía,identidad,tecnología,intimidad
 B|Bullshit Jobs|2018|trabajo,clase social,sátira,conducta humana
 P|Serial|2014|investigación,crimen,misterio
 P|Radiolab|2002|asombro,investigación,filosofía
-P|Search Engine|2023|tecnología,investigación,conducta humana`;
+P|Search Engine|2023|tecnología,investigación,conducta humana
+S|The Sopranos|1999|familia,crimen,conducta humana
+S|The Wire|2002|crimen,clase social,política
+S|Breaking Bad|2008|crimen,tensión,identidad
+S|Better Call Saul|2015|crimen,trabajo,identidad
+S|Mad Men|2007|trabajo,identidad,medios
+S|The Leftovers|2014|filosofía,misterio,melancolía
+S|Lost|2004|misterio,asombro,poco convencional
+S|Deadwood|2004|tradición,política,tensión
+S|Rome|2005|política,tradición,tensión
+S|The Shield|2002|crimen,política,tensión
+S|Six Feet Under|2001|familia,intimidad,filosofía
+S|Oz|1997|tensión,conducta humana,clase social
+S|Homicide: Life on the Street|1993|crimen,investigación,conducta humana
+S|Twin Peaks|1990|misterio,poco convencional,humor negro
+S|The X-Files|1993|misterio,tecnología,poco convencional
+S|Fringe|2008|tecnología,misterio,asombro
+S|Battlestar Galactica|2004|tecnología,política,tensión
+S|Star Trek: The Next Generation|1987|tecnología,filosofía,asombro
+S|The Twilight Zone|1959|poco convencional,filosofía,misterio
+S|Black Mirror|2011|tecnología,sátira,tensión
+S|Succession|2018|familia,trabajo,sátira
+S|Barry|2018|crimen,humor negro,identidad
+S|Killing Eve|2018|tensión,identidad,humor negro
+S|The Crown|2016|política,tradición,medios
+S|Chernobyl|2019|política,tensión,investigación
+S|The Terror|2018|tensión,misterio,asombro
+S|Mindhunter|2017|crimen,investigación,conducta humana
+S|True Detective|2014|crimen,misterio,filosofía
+S|Sharp Objects|2018|familia,misterio,intimidad
+S|Big Little Lies|2017|familia,misterio,clase social
+S|The Night Of|2016|crimen,política,tensión
+S|Ozark|2017|crimen,familia,tensión
+S|Narcos|2015|crimen,política,medios
+S|Peaky Blinders|2013|crimen,familia,tradición
+S|Sherlock|2010|misterio,investigación,humor negro
+S|Luther|2010|crimen,tensión,conducta humana
+S|Broadchurch|2013|crimen,investigación,intimidad
+S|Happy Valley|2014|crimen,tensión,clase social
+S|Line of Duty|2012|crimen,investigación,tensión
+S|Bodyguard|2018|tensión,política,crimen
+S|Slow Horses|2022|trabajo,sátira,tensión
+S|The Thick of It|2005|política,sátira,trabajo
+S|Veep|2012|política,sátira,humor negro
+S|Yes Minister|1980|política,sátira,trabajo
+S|Blackadder|1983|humor negro,sátira,tradición
+S|Fawlty Towers|1975|humor negro,trabajo,incomodidad
+S|The Office (US)|2005|trabajo,incomodidad,humor negro
+S|Parks and Recreation|2009|trabajo,sátira,calma
+S|Community|2009|humor negro,poco convencional,familia
+S|30 Rock|2006|medios,sátira,trabajo
+S|Arrested Development|2003|familia,sátira,humor negro
+S|Curb Your Enthusiasm|2000|incomodidad,humor negro,sátira
+S|Seinfeld|1989|humor negro,incomodidad,conducta humana
+S|It's Always Sunny in Philadelphia|2005|humor negro,poco convencional,conducta humana
+S|Atlanta|2016|clase social,humor negro,identidad
+S|Girls|2012|intimidad,identidad,incomodidad
+S|Insecure|2016|intimidad,identidad,humor negro
+S|Master of None|2015|intimidad,identidad,incomodidad
+S|BoJack Horseman|2014|melancolía,identidad,medios
+S|Rick and Morty|2013|poco convencional,sátira,tecnología
+S|South Park|1997|sátira,poco convencional,medios
+S|The Simpsons|1989|sátira,familia,humor negro
+S|Futurama|1999|tecnología,sátira,humor negro
+S|Gravity Falls|2012|misterio,familia,humor negro
+S|Over the Garden Wall|2014|fantasía,misterio,calma
+S|Cowboy Bebop|1998|alienación,arte,melancolía
+S|Neon Genesis Evangelion|1995|identidad,tecnología,filosofía
+S|Serial Experiments Lain|1998|tecnología,alienación,poco convencional
+S|Monster|2004|crimen,misterio,conducta humana
+S|Fullmetal Alchemist: Brotherhood|2009|familia,asombro,tradición
+S|Attack on Titan|2013|tensión,política,asombro
+S|Vinland Saga|2019|tradición,tensión,identidad
+S|Dark|2017|misterio,tecnología,familia
+S|Babylon Berlin|2017|política,tradición,misterio
+S|Deutschland 83|2015|política,tensión,tradición
+S|Borgen|2010|política,trabajo,sátira
+S|Occupied|2015|política,tensión,tradición
+S|La casa de papel|2017|crimen,tensión,clase social
+S|Élite|2018|clase social,misterio,intimidad
+S|Vis a vis|2015|tensión,clase social,intimidad
+S|El ministerio del tiempo|2015|tradición,humor negro,asombro
+S|Cuéntame cómo pasó|2001|familia,tradición,política
+S|Aquí no hay quien viva|2003|humor negro,sátira,clase social
+S|Crematorio|2011|política,crimen,clase social
+S|Antidisturbios|2020|tensión,política,clase social
+S|Patria|2020|política,familia,tensión
+S|Veneno|2020|identidad,medios,intimidad
+S|Paquita Salas|2016|medios,sátira,humor negro
+S|Machos Alfa|2022|sátira,intimidad,humor negro
+S|La que se avecina|2007|humor negro,sátira,clase social
+S|Fariña|2018|crimen,medios,política
+S|The Bear|2022|trabajo,familia,tensión
+S|Silo|2023|misterio,tecnología,clase social
+S|Beef|2023|tensión,humor negro,clase social
+S|Station Eleven|2021|arte,melancolía,asombro
+S|How To with John Wilson|2020|poco convencional,conducta humana,medios
+S|Documentary Now!|2015|sátira,medios,humor negro
+S|I Think You Should Leave|2019|incomodidad,poco convencional,humor negro
+S|Detectorists|2014|calma,humor negro,tradición
+S|This Country|2017|incomodidad,clase social,humor negro
+S|Catastrophe|2015|intimidad,humor negro,incomodidad
+S|Normal People|2020|intimidad,melancolía,identidad
+S|Sex Education|2019|intimidad,humor negro,identidad
+S|Euphoria|2019|identidad,tensión,intimidad
+S|The Young Pope|2016|política,filosofía,arte
+S|My Brilliant Friend|2018|intimidad,clase social,arte
+S|Gomorrah|2014|crimen,clase social,tensión
+S|ZeroZeroZero|2019|crimen,tensión,política
+S|The Haunting of Hill House|2018|familia,misterio,tensión
+S|Midnight Mass|2021|filosofía,misterio,tensión
+S|The Fall|2013|crimen,tensión,conducta humana
+S|Top of the Lake|2013|crimen,misterio,intimidad
+S|Rectify|2013|melancolía,familia,filosofía
+S|The Americans|2013|política,tensión,familia
+S|Homeland|2011|tensión,política,identidad
+S|24|2001|tensión,política,tecnología
+S|The West Wing|1999|política,trabajo,filosofía
+S|Band of Brothers|2001|tensión,tradición,conducta humana
+S|Generation Kill|2008|tensión,política,conducta humana
+S|The Pacific|2010|tensión,tradición,conducta humana
+M|Wish You Were Here Pink Floyd|1975|melancolía,alienación,arte
+M|Sgt. Pepper's Lonely Hearts Club Band The Beatles|1967|poco convencional,arte,asombro
+M|Highway 61 Revisited Bob Dylan|1965|poco convencional,política,arte
+M|Blood on the Tracks Bob Dylan|1975|melancolía,intimidad,identidad
+M|What's Going On Marvin Gaye|1971|política,clase social,arte
+M|Songs in the Key of Life Stevie Wonder|1976|arte,asombro,familia
+M|A Love Supreme John Coltrane|1965|arte,filosofía,asombro
+M|The Köln Concert Keith Jarrett|1975|calma,arte,intimidad
+M|Such Sweet Thunder Duke Ellington|1957|arte,tradición,humor negro
+M|Otis Blue Otis Redding|1965|intimidad,arte,tradición
+M|I Never Loved a Man the Way I Love You Aretha Franklin|1967|intimidad,arte,identidad
+M|Selected Ambient Works 85-92 Aphex Twin|1992|calma,tecnología,asombro
+M|El Amor Después del Amor Fito Páez|1992|intimidad,arte,calma
+B|Cien años de soledad|1967|familia,tradición,asombro
+B|El amor en los tiempos del cólera|1985|intimidad,melancolía,tradición
+B|Crónica de una muerte anunciada|1981|crimen,conducta humana,tradición
+B|Rayuela|1963|poco convencional,intimidad,filosofía
+B|Bestiario|1951|poco convencional,misterio,humor negro
+B|La casa verde|1966|poco convencional,tradición,política
+B|Conversación en La Catedral|1969|política,clase social,conducta humana
+B|La ciudad y los perros|1963|tensión,clase social,identidad
+B|Pedro Páramo|1955|misterio,tradición,familia
+B|El llano en llamas|1953|clase social,tradición,tensión
+B|La muerte de Artemio Cruz|1962|política,identidad,tradición
+B|Aura|1962|misterio,fantasía,intimidad
+B|Los detectives salvajes|1998|arte,poco convencional,identidad
+B|2666|2004|crimen,misterio,arte
+B|Amuleto|1999|política,poco convencional,melancolía
+B|Nocturno de Chile|2000|política,humor negro,arte
+B|Estrella distante|1996|política,arte,misterio
+B|La literatura nazi en América|1996|sátira,poco convencional,medios
+B|El gaucho insufrible|2003|humor negro,poco convencional,melancolía
+B|El Aleph|1949|poco convencional,filosofía,asombro
+B|El informe de Brodie|1970|poco convencional,crimen,filosofía
+B|Historia universal de la infamia|1935|crimen,humor negro,poco convencional
+B|Libro de arena|1975|poco convencional,misterio,filosofía
+B|Sobre héroes y tumbas|1961|política,familia,misterio
+B|El túnel|1948|crimen,obsesión,alienación
+B|La invención de Morel|1940|poco convencional,misterio,fantasía
+B|Santa Evita|1995|política,medios,misterio
+B|Plata quemada|1997|crimen,tensión,clase social
+B|Respiración artificial|1980|humor negro,poco convencional,intimidad
+B|La traición de Rita Hayworth|1968|intimidad,familia,poco convencional
+B|Boquitas pintadas|1969|tradición,intimidad,humor negro
+B|El beso de la mujer araña|1976|política,intimidad,medios
+B|La casa de los espíritus|1982|familia,política,tradición
+B|Eva Luna|1987|tradición,intimidad,poco convencional
+B|Paula|1994|familia,melancolía,intimidad
+B|Como agua para chocolate|1989|familia,tradición,intimidad
+B|La sombra del viento|2001|misterio,arte,tradición
+B|El juego del ángel|2008|misterio,arte,poco convencional
+B|La catedral del mar|2006|tradición,tensión,familia
+B|Los pilares de la tierra|1989|tradición,tensión,arte
+B|El péndulo de Foucault|1988|poco convencional,filosofía,sátira
+B|La isla del día de antes|1994|poco convencional,misterio,filosofía
+B|Baudolino|2000|humor negro,tradición,poco convencional
+B|1Q84|2009|poco convencional,misterio,intimidad
+B|Moby-Dick|1851|obsesión,asombro,tradición
+B|Lord Jim|1900|identidad,alienación,obsesión
+B|Cannery Row|1945|calma,clase social,humor negro
+B|Fahrenheit 451|1953|medios,tecnología,política
+B|Crónicas marcianas|1950|asombro,melancolía,poco convencional
+B|Count Zero|1986|tecnología,crimen,misterio
+B|Snow Crash|1992|tecnología,sátira,poco convencional
+B|La rueda dentada|1971|tecnología,poco convencional,sátira
+B|Bendición|2013|tecnología,poco convencional,misterio
+B|Cadáver exquisito|2017|tensión,poco convencional,clase social
+B|Distancia de rescate|2014|tensión,misterio,familia
+B|Las cosas que perdimos en el fuego|2016|tensión,poco convencional,clase social
+B|Los peligros de fumar en la cama|2009|tensión,poco convencional,intimidad
+B|Nuestra parte de noche|2019|misterio,familia,tensión
+B|El núcleo del disturbio|2002|humor negro,poco convencional,clase social
+B|Los lanzallamas|1931|política,alienación,tensión
+B|Adán Buenosayres|1948|poco convencional,arte,tradición
+B|El juguete rabioso|1926|clase social,alienación,identidad
+B|Zama|1956|melancolía,tradición,política
+B|El astillero|1961|alienación,trabajo,melancolía
+B|Un mundo para Julius|1970|clase social,familia,tradición
+B|La ciudad de las bestias|2002|asombro,política,identidad
+B|La suma de los días|2007|familia,melancolía,intimidad
+B|El cuaderno de Maya|2011|crimen,identidad,tensión
+B|Inés del alma mía|2006|tradición,política,intimidad
+B|El Zorro|2005|tradición,arte,identidad
+B|Retrato en sepia|2000|familia,tradición,misterio
+B|Hija de la fortuna|1999|tradición,clase social,asombro
+B|Mi país inventado|2003|melancolía,tradición,política
+B|El bosque de los pigmeos|2004|asombro,tensión,identidad
+B|La isla bajo el mar|2009|clase social,tradición,tensión
+B|El amante japonés|2015|intimidad,melancolía,política
+B|Más allá del invierno|2017|intimidad,política,familia
+B|Largo pétalo de mar|2019|política,familia,tradición
+B|Violeta|2022|familia,política,intimidad
+B|El viento conoce mi nombre|2023|familia,tensión,política
+B|Hamnet|2020|familia,melancolía,arte
+B|Ensayo sobre la ceguera|1995|clase social,conducta humana,tensión
+B|Ensayo sobre la lucidez|2004|política,sátira,conducta humana
+B|Las intermitencias de la muerte|2005|poco convencional,filosofía,sátira
+B|El hombre duplicado|2002|identidad,poco convencional,filosofía
+B|Historia del cerco de Lisboa|1989|arte,identidad,política
+B|Orlando|1928|identidad,poco convencional,arte
+B|Una habitación propia|1929|arte,política,identidad
+B|Jane Eyre|1847|identidad,tradición,intimidad
+B|Frankenstein|1818|tecnología,identidad,tensión
+B|Drácula|1897|tensión,tradición,fantasía
+B|Palabras de luz|2014|fantasía,tensión,misterio
+B|It|1986|tensión,familia,tradición
+B|Carrie|1974|tensión,identidad,conducta humana
+B|Holly|2023|crimen,tensión,conducta humana
+B|El instituto|2019|tensión,tecnología,familia
+B|La sombra de la sirena|2011|crimen,investigación,misterio
+B|Los cien años de Lenni y Margot|2020|intimidad,melancolía,calma
+B|La analfabeta que era un genio de los números|2013|humor negro,política,clase social
+B|El hombre que perseguía su sombra|2016|crimen,tensión,investigación
+B|Eleanor Oliphant está perfectamente|2017|intimidad,melancolía,incomodidad
+B|Cómo mueren las democracias|2018|política,investigación,conducta humana
+B|Antifrágil|2012|conducta humana,filosofía,trabajo
+B|Sapiens|2011|tradición,investigación,conducta humana
+B|21 lecciones para el siglo XXI|2018|tecnología,política,filosofía
+B|El infinito en un junco|2019|arte,tradición,investigación
+B|Fariña|2015|crimen,política,investigación
+B|La utilidad de lo inútil|2013|arte,filosofía,calma
+B|Elogio de la lentitud|2004|calma,filosofía,trabajo
+B|La caída|1956|identidad,filosofía,humor negro
+B|Amor líquido|2003|intimidad,filosofía,clase social
+B|Vida de consumo|2007|clase social,medios,filosofía
+B|El capital en el siglo XXI|2013|clase social,política,investigación
+B|Por qué fracasan los países|2012|política,clase social,investigación
+B|Breves respuestas a las grandes preguntas|2018|investigación,filosofía,asombro
+B|Siete breves lecciones de física|2014|asombro,investigación,calma
+B|Alucinaciones|2012|conducta humana,misterio,arte
+B|Pensar con las manos|2009|trabajo,arte,filosofía
+B|El instante eterno|2001|filosofía,arte,intimidad
+B|Madame Bovary|1856|intimidad,clase social,sátira
+B|Salambó|1862|tradición,tensión,arte
+B|Bel Ami|1885|clase social,sátira,identidad
+B|Germinal|1885|clase social,trabajo,política
+B|Naná|1880|clase social,medios,sátira
+B|Poeta en Nueva York|1940|arte,alienación,tensión
+B|La casa de Bernarda Alba|1945|familia,tensión,tradición
+B|Mariana Pineda|1927|política,tradición,arte
+B|Veinte poemas de amor y una canción desesperada|1924|intimidad,arte,melancolía
+B|España en el corazón|1937|política,tensión,arte
+B|La Araucana|1569|tradición,política,arte
+B|Os Lusíadas|1572|tradición,asombro,política
+B|Kokoro|1914|alienación,identidad,melancolía`;
 const C = CATALOG.split('\n').filter(Boolean).map((l, id) => {
   const p = l.split('|');
   return {id, k:p[0], t:p[1], y:+p[2], g:p[3].split(',')};
