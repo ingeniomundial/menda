@@ -1053,9 +1053,14 @@ async function cover(x) {
   const pages = Object.values((d.query && d.query.pages) || {});
   const hit = pages.find(p => {
     if (!p.thumbnail || !p.thumbnail.source) return false;
-    if (!sameTitle(p.title, t) && simT(p.title, t) < 0.6) return false;
-    const yrs = String(p.title || '').match(/\b(1[89]\d\d|20\d\d)\b/g);
-    return !yrs || yrs.some(y => Math.abs(+y - x.y) <= 1);
+    const m = String(p.title || '').match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    const base = m ? m[1] : p.title;
+    const paren = m ? m[2] : '';
+    if (normT(base) !== normT(t)) return false;
+    if (paren && !/\b(1[89]\d\d|20\d\d)\b|film|pel[ií]cula/i.test(paren)) return false;
+    const file = decodeURIComponent(String(p.thumbnail.source).split('/').pop()).toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+    const words = normT(t).split(' ').filter(w => w.length > 3);
+    return words.some(w => file.indexOf(w) >= 0);
   });
   return hit ? hit.thumbnail.source : null;
 }
