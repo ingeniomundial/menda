@@ -1692,7 +1692,7 @@ function withWhy(list, p) {
   return list.map(x => {
     const w = why(x, p);
     const dup = !!w && recent.indexOf(w) >= 0;
-    recent.push(w || '');
+    recent.push(dup ? '' : (w || ''));
     if (recent.length > 6) recent.shift();
     return card(x, p, dup ? '' : w);
   }).join('');
