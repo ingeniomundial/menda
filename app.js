@@ -1536,9 +1536,7 @@ function profile(kind) {
   }
   return p;
 }
-const score = (x, p) => x.g.reduce((s, g) => s + (p[g] || 0), 0) / Math.sqrt(x.g.length || 1);
 const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : (x.id >= 100000 ? 0.5 : 0);
-const ranked = (kind, p) => ofKind(kind).filter(x => !(x.id in S.r)).sort((a, b) => ((score(b, p) + fresh(b, kind)) - (score(a, p) + fresh(a, kind))) || (b.y - a.y));
 const why = (x, p) => {
   const t = x.g.filter(g => p[g] > 0).sort((a, b) => p[b] - p[a]).slice(0, 2);
   if (!t.length) return '';
@@ -1570,7 +1568,7 @@ const sameTitle = (a, b) => {
 
 /* Portada solo si el título (y el año, cuando la fuente lo da) coincide.
    Si no hay certeza, se devuelve null y la tarjeta se queda con su título. */
-const artUrl = x => (x.id < C.length ? (COVERS[x.id] || null) : (S.img[x.id] || null));
+const artUrl = x => hd(x.id < C.length ? (COVERS[x.id] || null) : (S.img[x.id] || null));
 
 async function cover(x) {
   if (x.id < C.length) return COVERS[x.id] || null;
@@ -1683,7 +1681,7 @@ function fitArts() {
   });
 }
 const ACTIONS = [['love','Me encanta'],['like','Me gusta'],['no','No me interesa'],['seen','Ya lo conozco'],['hide','Menos así'],['save','']];
-const card = x => '<article class="pc"><button class="open" data-open="' + Number(x.id) + '">' + art(x) + '<b>' + esc(x.t) + '</b><small>' + esc(kindName(x.k)) + ' · ' + Number(x.y) + (S.r[x.id] === 'love' ? ' · ♥' : '') + '</small></button></article>';
+const card = x => '<article class="pc"><button class="open" data-open="' + Number(x.id) + '">' + art(x) + '<b>' + esc(name(x)) + '</b><small>' + esc(by(x) || kindName(x.k)) + ' · ' + Number(x.y) + (S.r[x.id] === 'love' ? ' · ♥' : '') + '</small></button></article>';
 /* la frase solo se pinta si no esta ya en una ficha vecina: nada de repetir en pantalla */
 function withWhy(list, p) {
   const recent = [];
@@ -2087,7 +2085,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'q') { q = e.target.value; S.page = 0; render(); }
 });
 
-render();
 
 /* ---------- contenido automático ---------- */
 function newId() { return S.extra.reduce((m, x) => Math.max(m, x.id), 99999) + 1; }
@@ -2100,56 +2097,6 @@ function add(k, t, y, genres, img) {
   S.extra.push({id, k, t: clean(t), y: y || new Date().getFullYear(), g: autoTags(genres)});
   S.img[id] = img;
 }
-const rnd = n => Math.floor(Math.random() * n);
-async function series() {
-  const d = await J('https://api.tvmaze.com/shows?page=' + rnd(8));
-  d.filter(s => s.image && s.rating.average >= 7.5).sort(() => Math.random() - 0.5).slice(0, 30)
-    .forEach(s => add('S', s.name, parseInt(s.premiered, 10), s.genres.join(' '), s.image.original));
-}
-async function charts(k, feed) {
-  const d = await J('https://itunes.apple.com/es/rss/' + feed + '/limit=50/json');
-  (d.feed.entry || []).forEach(e => add(k, e['im:name'].label + (k === 'M' ? ' ' + e['im:artist'].label : ''),
-    parseInt(e['im:releaseDate'] && e['im:releaseDate'].label, 10), e.category.attributes.label, e['im:image'].slice(-1)[0].label.replace(/\d+x\d+bb/, '600x600bb')));
-}
-async function myArtists() {
-  for (const a of (S.artists || []).slice().sort(() => Math.random() - 0.5).slice(0, 8)) {
-    const d = await J('https://itunes.apple.com/search?entity=album&attribute=artistTerm&limit=4&term=' + E(a));
-    d.results.forEach(r => add('M', r.collectionName + ' ' + r.artistName, parseInt(r.releaseDate, 10), r.primaryGenreName, r.artworkUrl100.replace('100x100', '600x600')));
-  }
-}
-async function books() {
-  for (const s of ['literary_fiction', 'mystery', 'philosophy', 'science_fiction', 'history']) {
-    const d = await J('https://openlibrary.org/subjects/' + s + '.json?limit=10&offset=' + rnd(100));
-    d.works.filter(w => w.cover_id).forEach(w => add('B', w.title, w.first_publish_year, s, 'https://covers.openlibrary.org/b/id/' + w.cover_id + '-L.jpg'));
-  }
-}
-async function films() {
-  if (!S.keys.tmdb) return;
-  const get_ = (path, extra) => J('https://api.themoviedb.org/3/' + path + '?language=es-ES&api_key=' + E(S.keys.tmdb) + (extra || ''));
-  const push = m => add(m.genre_ids.includes(99) ? 'D' : 'F', m.title, parseInt(m.release_date, 10), m.genre_ids.map(g => GEN[g] || '').join(' ') + ' ' + ({18:'drama',35:'comedy',80:'crime',99:'document',53:'thriller',878:'science'}[m.genre_ids[0]] || ''), m.poster_path && 'https://image.tmdb.org/t/p/w500' + m.poster_path);
-  (await get_('trending/movie/week')).results.forEach(push);
-  const loved = Object.keys(S.r).filter(id => S.r[id] === 'love' || S.r[id] === 'like').map(get).filter(x => x && x.k === 'F').sort(() => Math.random() - 0.5).slice(0, 5);
-  for (const x of loved) {
-    const hit = (await get_('search/movie', '&query=' + E(x.t) + '&year=' + x.y)).results[0];
-    if (hit) (await get_('movie/' + hit.id + '/recommendations')).results.slice(0, 10).forEach(push);
-  }
-}
-let busy = false;
-async function discover() {
-  const today = new Date().toDateString();
-  if (busy || S.day === today) return;
-  busy = true;
-  await Promise.allSettled([series(), charts('M', 'topalbums'), charts('P', 'toppodcasts'), myArtists(), books(), films()]);
-  const keep = x => x.id in S.r || S.saved.includes(x.id);
-  if (S.extra.length > 700) S.extra = S.extra.filter((x, i) => keep(x) || i >= S.extra.length - 600);
-  const ids = new Set(S.extra.map(x => x.id));
-  for (const id in S.img) if (+id >= 100000 && !ids.has(+id)) delete S.img[id];
-  S.day = today; busy = false; save();
-  if (view !== 'Conexiones') render();
-}
-document.addEventListener('click', e => { if (e.target.closest('[data-new]')) { S.day = ''; progress('Buscando contenido nuevo…'); discover().then(() => progress('Listo: ' + S.extra.length + ' títulos añadidos automáticamente.')); } });
-discover();
-
 /* ---------- interfaz nueva ---------- */
 const sheet = document.body.appendChild(document.createElement('dialog'));
 let openId = null;
@@ -2163,7 +2110,7 @@ render = function () {
   const duel = document.querySelector('.duel');
   const keepDuel = duel && Object.keys(S.r).length < 10 ? '<h2>¿Cuál te llama más?</h2>' + duel.outerHTML + (pick == null ? '<p><button data-duel="no">Ninguno</button></p>' : '') : '';
   let h = chips();
-  if (hero) h += '<section class="hero">' + art(hero) + '<div><small>Hoy para ti · ' + esc(kindName(hero.k)) + '</small><h1>' + esc(hero.t) + '</h1><p>' + esc(why(hero, p)) + '</p><button class="main" data-open="' + Number(hero.id) + '">Ver ficha</button> <button data-surprise>Sorpréndeme</button></div></section>';
+  if (hero) h += '<section class="hero">' + art(hero) + '<div><small>Hoy para ti · ' + esc(kindName(hero.k)) + '</small><h1>' + esc(name(hero)) + '</h1><p>' + esc(why(hero, p)) + '</p><button class="main" data-open="' + Number(hero.id) + '">Ver ficha</button> <button data-surprise>Sorpréndeme</button></div></section>';
   h += keepDuel;
   h += shelf('Recomendado', list.filter(x => x !== hero).slice(0, 14));
   h += shelf('Recién llegado', list.filter(x => x.id >= 100000).slice(-14).reverse());
@@ -2177,18 +2124,19 @@ function detail(id) {
   openId = x.id;
   const p = profile(x.k);
   const near = ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r)).map(o => [o, o.g.filter(g => x.g.includes(g)).length]).filter(a => a[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]);
-  sheet.innerHTML = '<button class="close" data-close aria-label="Cerrar">✕</button><div class="top">' + art(x) + '<div><small>' + esc(kindName(x.k)) + ' · ' + Number(x.y) + '</small><h2>' + esc(x.t) + '</h2><p>' + esc(why(x, p)) + '</p><p>' + x.g.map(esc).join(' · ') + '</p><a href="' + LINK[x.k] + E(x.t) + '" target="_blank" rel="noopener noreferrer">' + (x.k === 'B' ? 'Buscar el libro' : x.k === 'M' || x.k === 'P' ? 'Escuchar' : 'Dónde verlo') + '</a></div></div><div class="acts">' + ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + n + '</button>').join('') + '</div>' + shelf('Parecidos', near);
+  sheet.innerHTML = '<button class="close" data-close aria-label="Cerrar">✕</button><div class="top">' + art(x) + '<div><small>' + esc(by(x) || kindName(x.k)) + ' · ' + Number(x.y) + '</small><h2>' + esc(name(x)) + '</h2><p><b>' + esc(by(x)) + '</b></p><p class="about"></p><p>' + esc(why(x, p)) + '</p><p>' + x.g.map(esc).join(' · ') + '</p><a href="' + LINK[x.k] + E(x.t) + '" target="_blank" rel="noopener noreferrer">' + (x.k === 'B' ? 'Buscar el libro' : x.k === 'M' || x.k === 'P' ? 'Escuchar' : 'Dónde verlo') + '</a></div></div><div class="acts">' + ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + n + '</button>').join('') + '</div>' + shelf('Parecidos', near);
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
+  about(x);
   observeCovers();
 }
 async function webSearch() {
   const t = document.getElementById('q').value.trim(); if (!t) return;
   q = t;
-  const it = async (k, entity) => (await J('https://itunes.apple.com/search?limit=8&country=es&entity=' + entity + '&term=' + E(t))).results.forEach(r => add(k, k === 'M' ? r.collectionName + ' ' + r.artistName : r.collectionName, parseInt(r.releaseDate, 10), r.primaryGenreName, r.artworkUrl100 && r.artworkUrl100.replace('100x100', '600x600')));
+  const it = async (k, entity) => (await J('https://itunes.apple.com/search?limit=8&country=es&entity=' + entity + '&term=' + E(t))).results.forEach(r => add(k, r.collectionName, parseInt(r.releaseDate, 10), r.primaryGenreName, r.artworkUrl100 && hd(r.artworkUrl100), r.artistName));
   const jobs = [it('M', 'album'), it('P', 'podcast'),
     J('https://api.tvmaze.com/search/shows?q=' + E(t)).then(d => d.forEach(({show: s}) => add('S', s.name, parseInt(s.premiered, 10), s.genres.join(' '), s.image && s.image.original))),
-    J('https://openlibrary.org/search.json?limit=8&q=' + E(t)).then(d => d.docs.forEach(b => add('B', b.title, b.first_publish_year, '', b.cover_i && 'https://covers.openlibrary.org/b/id/' + Number(b.cover_i) + '-L.jpg')))];
+    J('https://openlibrary.org/search.json?limit=8&q=' + E(t)).then(d => d.docs.forEach(b => add('B', b.title, b.first_publish_year, '', b.cover_i && 'https://covers.openlibrary.org/b/id/' + Number(b.cover_i) + '-L.jpg', b.author_name && b.author_name[0])))];
   if (S.keys.tmdb) jobs.push(J('https://api.themoviedb.org/3/search/movie?language=es-ES&api_key=' + E(S.keys.tmdb) + '&query=' + E(t)).then(d => d.results.slice(0, 8).forEach(m => add('F', m.title, parseInt(m.release_date, 10), m.genre_ids.map(g => GEN[g] || '').join(' '), m.poster_path && 'https://image.tmdb.org/t/p/w500' + m.poster_path))));
   await Promise.allSettled(jobs);
   save(); render();
@@ -2202,4 +2150,131 @@ document.addEventListener('click', e => {
   else if ('web' in b.dataset) { b.textContent = 'Buscando…'; webSearch(); }
   else if (b.dataset.v) scrollTo(0, 0);
 });
+
+/* ---------- v3: nitidez, autores, motor y catálogo mundial ---------- */
+function hd(u) { return u && u.replace(/\/\d+x\d+(bb)?(-\d+)?\.(jpg|png|webp)$/, '/1200x1200bb.jpg').replace('/t/p/w500/', '/t/p/w780/').replace('/medium_portrait/', '/original_untouched/'); }
+function by(x) { return x.a || (S.meta && S.meta[x.id] && S.meta[x.id].a) || ''; }
+function name(x) { const m = S.meta && S.meta[x.id]; if (m && m.n) return m.n; const a = by(x); return a && x.t.endsWith(' ' + a) ? x.t.slice(0, -a.length - 1) : x.t; }
+S.meta = S.meta || {};
+const asked = new Set(); let metaQ = Promise.resolve();
+function needMeta() {
+  document.querySelectorAll('[data-open]').forEach(el => {
+    const x = get(el.dataset.open);
+    if (!x || x.k !== 'M' || by(x) || asked.has(x.id)) return;
+    asked.add(x.id);
+    metaQ = metaQ.then(async () => {
+      try {
+        const r = (await J('https://itunes.apple.com/search?entity=album&limit=1&term=' + E(x.t))).results[0];
+        if (r && x.t.toLowerCase().includes(r.artistName.toLowerCase())) {
+          S.meta[x.id] = {a: r.artistName, n: r.collectionName}; save();
+          el.querySelector('b').textContent = r.collectionName;
+          el.querySelector('small').textContent = r.artistName + ' · ' + x.y;
+        }
+      } catch (e) {}
+      await wait(3100);
+    });
+  });
+}
+function score(x, p) {
+  const c = score.ctx || context();
+  let s = x.g.reduce((t, g) => t + (p[g] || 0) * (c.idf[g] || 1), 0) / Math.sqrt(x.g.length || 1);
+  s = Math.tanh(s / 8) * 4;
+  s += 1.5 * (c.who[by(x)] || 0) + 0.4 * (c.dec[Math.floor(x.y / 10)] || 0);
+  return s + (x.v ? (x.v - 6.5) * 0.4 : 0);
+}
+function context() {
+  const n = {}, idf = {}, who = {}, dec = {}, items = all();
+  items.forEach(x => x.g.forEach(g => n[g] = (n[g] || 0) + 1));
+  for (const g in n) idf[g] = Math.min(3, Math.max(0.5, Math.log(items.length / n[g]) / 2));
+  for (const id in S.r) {
+    const x = get(id), w = W[S.r[id]] || 0; if (!x) continue;
+    if (by(x)) who[by(x)] = Math.max(-2, Math.min(3, (who[by(x)] || 0) + w));
+    dec[Math.floor(x.y / 10)] = Math.max(-2, Math.min(2, (dec[Math.floor(x.y / 10)] || 0) + w / 2));
+  }
+  (S.artists || []).forEach(a => who[a] = Math.max(who[a] || 0, 1.5));
+  return {idf, who, dec};
+}
+function ranked(kind, p) {
+  score.ctx = context();
+  const seen = {}, l = ofKind(kind).filter(x => !(x.id in S.r)).map(x => [x, score(x, p) + (x.id * 7 + new Date().getDate()) % 13 / 40]).sort((a, b) => b[1] - a[1]).map(a => a[0]);
+  score.ctx = null;
+  const first = [], rest = [];
+  l.forEach(x => { const a = by(x); seen[a] = (seen[a] || 0) + 1; (a && seen[a] > 2 ? rest : first).push(x); });
+  return first.concat(rest);
+}
+function add(k, t, y, genres, img, author, vote) {
+  if (!t || !img || all().some(x => x.k === k && norm(x.t) === norm(t))) return;
+  const id = newId(), x = {id, k, t: clean(t), y: y || new Date().getFullYear(), g: autoTags(genres)};
+  if (author) x.a = clean(author);
+  if (vote) x.v = Math.round(vote * 10) / 10;
+  S.extra.push(x); S.img[id] = img;
+}
+const PAISES = ['es','us','gb','mx','ar','co','br','fr','it','de','jp','kr','in','ng'];
+const pick_ = (l, n) => l.slice().sort(() => Math.random() - 0.5).slice(0, n);
+async function charts(c, k, feed) {
+  const d = await J('https://itunes.apple.com/' + c + '/rss/' + feed + '/limit=60/json');
+  (d.feed.entry || []).forEach(e => add(k, e['im:name'].label, parseInt(e['im:releaseDate'] && e['im:releaseDate'].label, 10), e.category.attributes.label, hd(e['im:image'].slice(-1)[0].label), e['im:artist'] && e['im:artist'].label));
+}
+async function series(page) {
+  const d = await J('https://api.tvmaze.com/shows?page=' + page);
+  d.filter(s => s.image && s.rating.average >= 7.2).forEach(s => add('S', s.name, parseInt(s.premiered, 10), s.genres.join(' '), s.image.original, (s.network || s.webChannel || {}).name, s.rating.average));
+}
+async function books(sub) {
+  const d = await J('https://openlibrary.org/subjects/' + sub + '.json?limit=30&offset=' + Math.floor(Math.random() * 60));
+  d.works.filter(w => w.cover_id).forEach(w => add('B', w.title, w.first_publish_year, sub, 'https://covers.openlibrary.org/b/id/' + w.cover_id + '-L.jpg', w.authors && w.authors[0] && w.authors[0].name));
+}
+async function films() {
+  if (!S.keys.tmdb) return;
+  const api = (path, q) => J('https://api.themoviedb.org/3/' + path + '?language=es-ES&api_key=' + E(S.keys.tmdb) + (q || ''));
+  const push = m => add(m.genre_ids.includes(99) ? 'D' : 'F', m.title, parseInt(m.release_date, 10), m.genre_ids.map(g => (GEN[g] || '') + ' ' + ({18:'drama',35:'comedy',80:'crime',99:'document',53:'thriller',878:'science'}[g] || '')).join(' '), m.poster_path && 'https://image.tmdb.org/t/p/w780' + m.poster_path, '', m.vote_average);
+  const jobs = ['es','en','fr','it','de','ja','ko','zh','hi','pt','fa','sv'].map(l => api('discover/movie', '&sort_by=vote_average.desc&vote_count.gte=300&with_original_language=' + l));
+  jobs.push(api('trending/movie/week'), api('discover/movie', '&with_genres=99&sort_by=vote_count.desc'));
+  Object.keys(S.r).filter(id => W[S.r[id]] > 0).map(get).filter(x => x && x.k === 'F').slice(-6).forEach(x => jobs.push(api('search/movie', '&query=' + E(x.t) + '&year=' + x.y).then(d => d.results[0] ? api('movie/' + d.results[0].id + '/recommendations') : {results: []})));
+  (await Promise.allSettled(jobs)).forEach(r => r.status === 'fulfilled' && r.value.results.forEach(push));
+}
+let busy = false;
+async function discover() {
+  const today = 'v3 ' + new Date().toDateString();
+  if (busy || S.day === today) return;
+  busy = true;
+  const jobs = [films(), myArtists()];
+  pick_(PAISES, 6).concat('es').forEach(c => jobs.push(charts(c, 'M', 'topalbums'), charts(c, 'P', 'toppodcasts')));
+  pick_([0,1,2,3,4,5,6,7,8,9], 4).forEach(n => jobs.push(series(n)));
+  pick_(['literary_fiction','mystery','philosophy','science_fiction','history','poetry','fantasy','biography','spanish_literature','japanese_literature','latin_american_literature','african_literature','russian_literature','psychology','science'], 8).forEach(x => jobs.push(books(x)));
+  await Promise.allSettled(jobs);
+  if (S.extra.length > 2500) {
+    S.extra = S.extra.filter((x, i) => x.id in S.r || S.saved.includes(x.id) || i >= S.extra.length - 2200);
+    const ids = new Set(S.extra.map(x => x.id));
+    for (const id in S.img) if (+id >= 100000 && !ids.has(+id)) delete S.img[id];
+  }
+  S.day = today; busy = false; save();
+  if (view !== 'Conexiones' && !sheet.open) render();
+}
+async function myArtists() {
+  for (const a of pick_(S.artists || [], 8)) {
+    const d = await J('https://itunes.apple.com/search?entity=album&attribute=artistTerm&limit=6&term=' + E(a));
+    d.results.forEach(r => add('M', r.collectionName, parseInt(r.releaseDate, 10), r.primaryGenreName, hd(r.artworkUrl100), r.artistName));
+  }
+}
+async function about(x) {
+  try {
+    const hint = {F:' película', S:' serie', D:' documental', M:' álbum ' + by(x), B:' libro ' + by(x), P:' podcast'}[x.k];
+    const d = await J('https://es.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=' + E(name(x) + hint) + '&prop=extracts&exintro=1&explaintext=1&exsentences=3');
+    const page = Object.values((d.query && d.query.pages) || {})[0];
+    const el = sheet.querySelector('.about');
+    if (el && openId === x.id && page && norm(page.title).includes(norm(name(x)))) el.textContent = page.extract + ' (Wikipedia)';
+  } catch (e) {}
+}
+const render3 = render;
+render = function () {
+  render3();
+  if (view === 'Inicio') {
+    const liked = Object.keys(S.r).filter(id => W[S.r[id]] > 0).map(get).filter(Boolean).slice(-2).reverse();
+    document.getElementById('view').insertAdjacentHTML('beforeend', liked.map(x => shelf('Porque te gustó ' + esc(name(x)), ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r)).map(o => [o, o.g.filter(g => x.g.includes(g)).length + (by(x) && by(o) === by(x) ? 5 : 0) + (o.v || 0) / 20]).filter(a => a[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 14).map(a => a[0]))).join(''));
+    observeCovers(); fitArts();
+  }
+  needMeta();
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-new]')) { S.day = ''; progress('Buscando contenido nuevo…'); discover().then(() => progress('Listo: ' + S.extra.length + ' títulos añadidos.')); } });
 render();
+discover();
