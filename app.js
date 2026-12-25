@@ -1531,13 +1531,13 @@ function profile(kind) {
   for (const id in S.r) {
     const x = get(id);
     if (!x || (kind && x.k !== kind)) continue;
-    const w = (W[S.r[id]] || 0) * (x.id >= 1000 ? 0.3 : 1);
+    const w = (W[S.r[id]] || 0) * (x.id >= 100000 ? 0.3 : 1);
     x.g.forEach(g => add(g, w));
   }
   return p;
 }
 const score = (x, p) => x.g.reduce((s, g) => s + (p[g] || 0), 0) / Math.sqrt(x.g.length || 1);
-const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : 0;
+const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : (x.id >= 100000 ? 0.5 : 0);
 const ranked = (kind, p) => ofKind(kind).filter(x => !(x.id in S.r)).sort((a, b) => ((score(b, p) + fresh(b, kind)) - (score(a, p) + fresh(a, kind))) || (b.y - a.y));
 const why = (x, p) => {
   const t = x.g.filter(g => p[g] > 0).sort((a, b) => p[b] - p[a]).slice(0, 2);
@@ -1779,6 +1779,7 @@ function render() {
       '<label class="field">Enlace de tu canal o de una playlist pública<br><input id="ytu" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://www.youtube.com/@tuusuario" value="' + esc(S.keys.ytl || '') + '"></label>' +
       '<button data-yt>Importar YouTube</button>' +
       '<p class="hint">Si tu enlace es /@usuario: en YouTube abre tu canal, Compartir, Copiar enlace. Si empieza por /channel/UC… vale tal cual; si no, pega una playlist pública.</p>' +
+      '<h2>Contenido automático</h2><p class="hint">Se renueva solo cada día. Con una clave gratuita de TMDB también llegan películas.</p>' + field('tmdb', 'Clave API de TMDB') + '<button data-new>Buscar contenido nuevo</button>' +
       '<h2>Tus datos</h2><button data-off>Borrar lo importado</button>';
   }
 
@@ -1813,7 +1814,9 @@ function signal(name, texts) {
 }
 
 /* ---------- leer fuera de casa: sin pedirle a nadie que cree una app ---------- */
+const MI_PROXY = 'https://menda-proxy.ingeniomundial01.workers.dev'; // pega aquí la URL de tu Worker: 'https://xxx.workers.dev'
 const PROXIES = [
+  ...(MI_PROXY ? [u => MI_PROXY + '/?url=' + E(u)] : []),
   u => 'https://api.allorigins.win/raw?url=' + E(u) + '&_=' + Date.now(),
   u => 'https://api.codetabs.com/v1/proxy?quest=' + E(u) + '&_=' + Date.now(),
   u => 'https://thingproxy.freeboard.io/fetch/' + u,
@@ -1892,6 +1895,7 @@ async function importSpotify(link) {
   const m = String(link || '').match(/(?:playlist|album|track)[\/:]([A-Za-z0-9]{16,})/);
   if (!m) return fail('Pega el enlace de una playlist pública de Spotify.');
   S.keys.spl = link; save();
+  S.day = '';
   progress('Leyendo la playlist…');
   let html;
   try { html = await fetchText('https://open.spotify.com/embed/playlist/' + m[1], true); }
@@ -1911,6 +1915,7 @@ async function importSpotify(link) {
   }
   if (!list.length) return fail('Esa playlist no tiene canciones que pueda leer.');
   const artists = [...new Set(list.flatMap(t => t.artists))].slice(0, 40);
+  S.artists = artists; save(); setTimeout(discover, 8000);
   progress('Playlist leída: ' + list.length + ' canciones, ' + artists.length + ' artistas. Buscando su estilo…');
   const counts = {};
   for (const a of artists) {
@@ -2016,7 +2021,7 @@ async function letterboxd(file) {
         if (m && Array.isArray(m.genre_ids)) {
           const tags = [...new Set(m.genre_ids.map(g => GEN[g]).filter(Boolean))];
           if (tags.length) {
-            x = {id: 1000 + S.extra.length, k: 'F', t: name, y: year, g: tags};
+            x = {id: newId(), k: 'F', t: name, y: year, g: tags};
             S.extra.push(x);
             if (m.poster_path) S.img[x.id] = 'https://image.tmdb.org/t/p/w500' + m.poster_path;
           }
@@ -2085,4 +2090,64 @@ document.addEventListener('keydown', e => {
 });
 
 render();
-spotifyBack();
+
+/* ---------- contenido automático ---------- */
+function newId() { return S.extra.reduce((m, x) => Math.max(m, x.id), 99999) + 1; }
+S.extra = S.extra.filter(x => x.id >= 100000);
+const AUTO_TAGS = [[/drama/i,'intimidad'],[/comed|humor/i,'humor negro'],[/crime|crimen/i,'crimen'],[/thriller|horror|suspense/i,'tensión'],[/myster|misterio/i,'misterio'],[/scien|tecnol|technolog/i,'tecnología'],[/fantasy|adventure|nature/i,'asombro'],[/famil/i,'familia'],[/histor/i,'tradición'],[/politi|news|noticias/i,'política'],[/philosoph|filosof/i,'filosofía'],[/society|social|sociedad/i,'conducta humana'],[/document|true/i,'investigación'],[/hip.hop|rap/i,'clase social'],[/jazz|clásica|classical/i,'calma'],[/altern|indie/i,'melancolía'],[/pop|r&b/i,'intimidad'],[/flamenco|latin|urbano/i,'arte']];
+const autoTags = t => { const g = AUTO_TAGS.filter(a => a[0].test(t)).map(a => a[1]).slice(0, 4); return g.length ? g : ['identidad']; };
+function add(k, t, y, genres, img) {
+  if (!t || !img || all().some(x => x.k === k && norm(x.t) === norm(t))) return;
+  const id = newId();
+  S.extra.push({id, k, t: clean(t), y: y || new Date().getFullYear(), g: autoTags(genres)});
+  S.img[id] = img;
+}
+const rnd = n => Math.floor(Math.random() * n);
+async function series() {
+  const d = await J('https://api.tvmaze.com/shows?page=' + rnd(8));
+  d.filter(s => s.image && s.rating.average >= 7.5).sort(() => Math.random() - 0.5).slice(0, 30)
+    .forEach(s => add('S', s.name, parseInt(s.premiered, 10), s.genres.join(' '), s.image.original));
+}
+async function charts(k, feed) {
+  const d = await J('https://itunes.apple.com/es/rss/' + feed + '/limit=50/json');
+  (d.feed.entry || []).forEach(e => add(k, e['im:name'].label + (k === 'M' ? ' ' + e['im:artist'].label : ''),
+    parseInt(e['im:releaseDate'] && e['im:releaseDate'].label, 10), e.category.attributes.label, e['im:image'].slice(-1)[0].label.replace(/\d+x\d+bb/, '600x600bb')));
+}
+async function myArtists() {
+  for (const a of (S.artists || []).slice().sort(() => Math.random() - 0.5).slice(0, 8)) {
+    const d = await J('https://itunes.apple.com/search?entity=album&attribute=artistTerm&limit=4&term=' + E(a));
+    d.results.forEach(r => add('M', r.collectionName + ' ' + r.artistName, parseInt(r.releaseDate, 10), r.primaryGenreName, r.artworkUrl100.replace('100x100', '600x600')));
+  }
+}
+async function books() {
+  for (const s of ['literary_fiction', 'mystery', 'philosophy', 'science_fiction', 'history']) {
+    const d = await J('https://openlibrary.org/subjects/' + s + '.json?limit=10&offset=' + rnd(100));
+    d.works.filter(w => w.cover_id).forEach(w => add('B', w.title, w.first_publish_year, s, 'https://covers.openlibrary.org/b/id/' + w.cover_id + '-L.jpg'));
+  }
+}
+async function films() {
+  if (!S.keys.tmdb) return;
+  const get_ = (path, extra) => J('https://api.themoviedb.org/3/' + path + '?language=es-ES&api_key=' + E(S.keys.tmdb) + (extra || ''));
+  const push = m => add(m.genre_ids.includes(99) ? 'D' : 'F', m.title, parseInt(m.release_date, 10), m.genre_ids.map(g => GEN[g] || '').join(' ') + ' ' + ({18:'drama',35:'comedy',80:'crime',99:'document',53:'thriller',878:'science'}[m.genre_ids[0]] || ''), m.poster_path && 'https://image.tmdb.org/t/p/w500' + m.poster_path);
+  (await get_('trending/movie/week')).results.forEach(push);
+  const loved = Object.keys(S.r).filter(id => S.r[id] === 'love' || S.r[id] === 'like').map(get).filter(x => x && x.k === 'F').sort(() => Math.random() - 0.5).slice(0, 5);
+  for (const x of loved) {
+    const hit = (await get_('search/movie', '&query=' + E(x.t) + '&year=' + x.y)).results[0];
+    if (hit) (await get_('movie/' + hit.id + '/recommendations')).results.slice(0, 10).forEach(push);
+  }
+}
+let busy = false;
+async function discover() {
+  const today = new Date().toDateString();
+  if (busy || S.day === today) return;
+  busy = true;
+  await Promise.allSettled([series(), charts('M', 'topalbums'), charts('P', 'toppodcasts'), myArtists(), books(), films()]);
+  const keep = x => x.id in S.r || S.saved.includes(x.id);
+  if (S.extra.length > 700) S.extra = S.extra.filter((x, i) => keep(x) || i >= S.extra.length - 600);
+  const ids = new Set(S.extra.map(x => x.id));
+  for (const id in S.img) if (+id >= 100000 && !ids.has(+id)) delete S.img[id];
+  S.day = today; busy = false; save();
+  if (view !== 'Conexiones') render();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-new]')) { S.day = ''; progress('Buscando contenido nuevo…'); discover().then(() => progress('Listo: ' + S.extra.length + ' títulos añadidos automáticamente.')); } });
+discover();
