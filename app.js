@@ -1531,7 +1531,7 @@ function profile(kind) {
   for (const id in S.r) {
     const x = get(id);
     if (!x || (kind && x.k !== kind)) continue;
-    const w = (W[S.r[id]] || 0) * (x.id >= 100000 ? 0.3 : 1);
+    const w = (W[S.r[id]] || 0) * (1);
     x.g.forEach(g => add(g, w));
   }
   return p;
@@ -1875,9 +1875,8 @@ async function importLetterboxd(user) {
     const r = parseFloat(pick('memberRating')), like = pick('memberLike') === 'Yes';
     if (!title) continue;
     seen++;
-    const x = all().find(m => m.k === 'F' && norm(m.t) === norm(title) && (!year || m.y === year));
-    if (!x) { miss.push(title); continue; }
-    S.r[x.id] = like ? 'love' : (isFinite(r) ? ratingOf(r) : 'like');
+    const x = await resolveFilm(title, year);
+    rateImported(x, like ? 'love' : (isFinite(r) ? ratingOf(r) : 'seen'));
     done++;
   }
   S.sig.Letterboxd = {intimidad: 1, identidad: 1};
@@ -2003,28 +2002,14 @@ async function letterboxd(file) {
   const hd = rows.shift().map(h => h.trim());
   const [n, y, r] = ['Name','Year','Rating'].map(k => hd.indexOf(k));
   if (n < 0 || y < 0 || r < 0) return fail('Ese archivo no es ratings.csv (faltan Name, Year o Rating).');
-  const list = rows.filter(c => c.length > r).slice(-300);
+  const list = rows.filter(c => c.length > r).slice(-2000);
   const thisYear = new Date().getFullYear();
   let done = 0, lookups = 0;
   for (const [i, c] of list.entries()) {
     const name = clean(c[n]), year = parseInt(clean(c[y]), 10), rating = parseFloat(clean(c[r]));
     if (!name || !(year >= 1880 && year <= thisYear + 2) || !isFinite(rating)) continue;
-    let x = all().find(m => m.t.toLowerCase() === name.toLowerCase() && m.y === year);
-    if (!x && S.keys.tmdb && lookups < MAX_TMDB) {
-      lookups++;
-      try {
-        const m = (await J('https://api.themoviedb.org/3/search/movie?api_key=' + E(S.keys.tmdb) + '&query=' + E(name) + '&year=' + year)).results[0];
-        if (m && Array.isArray(m.genre_ids)) {
-          const tags = [...new Set(m.genre_ids.map(g => GEN[g]).filter(Boolean))];
-          if (tags.length) {
-            x = {id: newId(), k: 'F', t: name, y: year, g: tags};
-            S.extra.push(x);
-            if (m.poster_path) S.img[x.id] = 'https://image.tmdb.org/t/p/w500' + m.poster_path;
-          }
-        }
-      } catch (e) { return fail('TMDB no responde o la clave no es válida.'); }
-    }
-    if (x) { S.r[x.id] = rating >= 4.5 ? 'love' : rating >= 3.5 ? 'like' : rating >= 2.5 ? 'seen' : 'no'; done++; }
+    rateImported(await resolveFilm(name, year), ratingOf(rating));
+    done++;
     if (i % 10 === 0) {
       const st = document.querySelector('[role=status]');
       if (st) st.textContent = 'Importando ' + (i + 1) + ' de ' + list.length + '…';
@@ -2373,5 +2358,25 @@ document.addEventListener('click', e => {
 S.known = S.known || {};
 for (const id in S.r) if (S.r[id] === 'seen') { S.known[id] = 1; delete S.r[id]; }
 save();
+/* ---------- Letterboxd: entran todas las películas ---------- */
+async function resolveFilm(title, year) {
+  let x = all().find(m => (m.k === 'F' || m.k === 'D') && norm(m.t) === norm(title) && (!year || Math.abs(m.y - year) <= 1));
+  if (x) return x;
+  let m = null;
+  if (S.keys.tmdb) try {
+    const q = 'https://api.themoviedb.org/3/search/movie?language=es-ES&api_key=' + E(S.keys.tmdb) + '&query=' + E(title);
+    m = (await J(q + (year ? '&year=' + year : ''))).results[0] || (await J(q)).results[0];
+  } catch (e) {}
+  const ids = (m && m.genre_ids) || [];
+  x = {id: newId(), k: ids.includes(99) ? 'D' : 'F', t: clean(title), y: year || new Date().getFullYear(), g: [...new Set(ids.map(g => GEN[g]).filter(Boolean))]};
+  if (m && m.vote_average) x.v = m.vote_average;
+  S.extra.push(x);
+  if (m && m.poster_path) S.img[x.id] = 'https://image.tmdb.org/t/p/w780' + m.poster_path;
+  return x;
+}
+function rateImported(x, opinion) {
+  S.known = S.known || {}; S.known[x.id] = 1;
+  if (opinion !== 'seen') S.r[x.id] = opinion;
+}
 render();
 enrich();
