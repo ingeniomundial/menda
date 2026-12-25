@@ -1683,9 +1683,7 @@ function fitArts() {
   });
 }
 const ACTIONS = [['love','Me encanta'],['like','Me gusta'],['no','No me interesa'],['seen','Ya lo conozco'],['hide','Menos así'],['save','']];
-const card = (x, p, w) => '<article>' + art(x) + '<div class="info"><span class="tag">' + esc(kindName(x.k)) + '</span><b>' + esc(x.t) + '</b><br><small>' + (x.a ? esc(x.a) + ' · ' : '') + x.y + '</small>' + (w ? '<p>' + w + '</p>' : '') + '<div class="acts">' +
-  ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + (a === 'save' ? (S.saved.includes(x.id) ? 'Quitar' : 'Guardar') : n) + '</button>').join('') +
-  '</div></div></article>';
+const card = x => '<article class="pc"><button class="open" data-open="' + Number(x.id) + '">' + art(x) + '<b>' + esc(x.t) + '</b><small>' + esc(kindName(x.k)) + ' · ' + Number(x.y) + (S.r[x.id] === 'love' ? ' · ♥' : '') + '</small></button></article>';
 /* la frase solo se pinta si no esta ya en una ficha vecina: nada de repetir en pantalla */
 function withWhy(list, p) {
   const recent = [];
@@ -2151,3 +2149,57 @@ async function discover() {
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-new]')) { S.day = ''; progress('Buscando contenido nuevo…'); discover().then(() => progress('Listo: ' + S.extra.length + ' títulos añadidos automáticamente.')); } });
 discover();
+
+/* ---------- interfaz nueva ---------- */
+const sheet = document.body.appendChild(document.createElement('dialog'));
+let openId = null;
+const shelf = (title, list) => list.length ? '<h2>' + title + '</h2><div class="shelf">' + list.map(x => card(x)).join('') + '</div>' : '';
+const baseRender = render;
+render = function () {
+  baseRender();
+  if (view === 'Explorar') document.getElementById('q').insertAdjacentHTML('afterend', ' <button data-web>Buscar en internet</button>');
+  if (view !== 'Inicio') return;
+  const p = profile(S.k), list = ranked(S.k, p), top = list.slice(0, 20), hero = top[new Date().getDate() % (top.length || 1)];
+  const duel = document.querySelector('.duel');
+  const keepDuel = duel && Object.keys(S.r).length < 10 ? '<h2>¿Cuál te llama más?</h2>' + duel.outerHTML + (pick == null ? '<p><button data-duel="no">Ninguno</button></p>' : '') : '';
+  let h = chips();
+  if (hero) h += '<section class="hero">' + art(hero) + '<div><small>Hoy para ti · ' + esc(kindName(hero.k)) + '</small><h1>' + esc(hero.t) + '</h1><p>' + esc(why(hero, p)) + '</p><button class="main" data-open="' + Number(hero.id) + '">Ver ficha</button> <button data-surprise>Sorpréndeme</button></div></section>';
+  h += keepDuel;
+  h += shelf('Recomendado', list.filter(x => x !== hero).slice(0, 14));
+  h += shelf('Recién llegado', list.filter(x => x.id >= 100000).slice(-14).reverse());
+  if (!S.k) h += KINDS.map(k => shelf(KIND[k], ranked(k, p).slice(0, 14))).join('') + shelf('Documentales', ranked('D', p).slice(0, KINDS.includes('D') ? 0 : 14));
+  document.getElementById('view').innerHTML = h;
+  observeCovers(); fitArts();
+};
+const LINK = {F:'https://www.justwatch.com/es/buscar?q=', D:'https://www.justwatch.com/es/buscar?q=', S:'https://www.justwatch.com/es/buscar?q=', M:'https://open.spotify.com/search/', B:'https://www.google.com/search?tbm=bks&q=', P:'https://open.spotify.com/search/'};
+function detail(id) {
+  const x = get(id); if (!x) return;
+  openId = x.id;
+  const p = profile(x.k);
+  const near = ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r)).map(o => [o, o.g.filter(g => x.g.includes(g)).length]).filter(a => a[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]);
+  sheet.innerHTML = '<button class="close" data-close aria-label="Cerrar">✕</button><div class="top">' + art(x) + '<div><small>' + esc(kindName(x.k)) + ' · ' + Number(x.y) + '</small><h2>' + esc(x.t) + '</h2><p>' + esc(why(x, p)) + '</p><p>' + x.g.map(esc).join(' · ') + '</p><a href="' + LINK[x.k] + E(x.t) + '" target="_blank" rel="noopener noreferrer">' + (x.k === 'B' ? 'Buscar el libro' : x.k === 'M' || x.k === 'P' ? 'Escuchar' : 'Dónde verlo') + '</a></div></div><div class="acts">' + ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + n + '</button>').join('') + '</div>' + shelf('Parecidos', near);
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+  observeCovers();
+}
+async function webSearch() {
+  const t = document.getElementById('q').value.trim(); if (!t) return;
+  q = t;
+  const it = async (k, entity) => (await J('https://itunes.apple.com/search?limit=8&country=es&entity=' + entity + '&term=' + E(t))).results.forEach(r => add(k, k === 'M' ? r.collectionName + ' ' + r.artistName : r.collectionName, parseInt(r.releaseDate, 10), r.primaryGenreName, r.artworkUrl100 && r.artworkUrl100.replace('100x100', '600x600')));
+  const jobs = [it('M', 'album'), it('P', 'podcast'),
+    J('https://api.tvmaze.com/search/shows?q=' + E(t)).then(d => d.forEach(({show: s}) => add('S', s.name, parseInt(s.premiered, 10), s.genres.join(' '), s.image && s.image.original))),
+    J('https://openlibrary.org/search.json?limit=8&q=' + E(t)).then(d => d.docs.forEach(b => add('B', b.title, b.first_publish_year, '', b.cover_i && 'https://covers.openlibrary.org/b/id/' + Number(b.cover_i) + '-L.jpg')))];
+  if (S.keys.tmdb) jobs.push(J('https://api.themoviedb.org/3/search/movie?language=es-ES&api_key=' + E(S.keys.tmdb) + '&query=' + E(t)).then(d => d.results.slice(0, 8).forEach(m => add('F', m.title, parseInt(m.release_date, 10), m.genre_ids.map(g => GEN[g] || '').join(' '), m.poster_path && 'https://image.tmdb.org/t/p/w500' + m.poster_path))));
+  await Promise.allSettled(jobs);
+  save(); render();
+}
+document.addEventListener('click', e => {
+  if (e.target === sheet || e.target.closest('[data-close]')) return sheet.close();
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) detail(+b.dataset.open);
+  else if (b.dataset.a && sheet.open) detail(openId);
+  else if ('surprise' in b.dataset) { const p = profile(S.k), l = ranked(S.k, p), far = l.filter(x => x.g.some(g => !p[g])); const pool = far.length ? far : l; if (pool.length) detail(pool[Math.floor(Math.random() * pool.length)].id); }
+  else if ('web' in b.dataset) { b.textContent = 'Buscando…'; webSearch(); }
+  else if (b.dataset.v) scrollTo(0, 0);
+});
+render();
