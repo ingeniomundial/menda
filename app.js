@@ -2056,6 +2056,7 @@ document.addEventListener('click', e => {
   if (d.a) {
     const id = +d.id;
     if (d.a === 'save') S.saved = S.saved.includes(id) ? S.saved.filter(i => i != id) : S.saved.concat(id);
+    else if (d.a === 'seen') { S.known = S.known || {}; if (S.known[id]) delete S.known[id]; else S.known[id] = 1; }
     else if (S.r[id] === d.a) delete S.r[id];
     else S.r[id] = d.a;
   }
@@ -2067,7 +2068,7 @@ document.addEventListener('click', e => {
   if (d.adj) S.adj[d.adj] = (+S.adj[d.adj] || 0) + (+d.d);
   if ('off' in d) {
     if (b.textContent !== 'Pulsa otra vez') return (b.textContent = 'Pulsa otra vez');
-    S = {...S, r:{}, sig:{}, extra:[], saved:[], adj:{}, img:{}, duel:0};
+    S = {...S, known:{}, r:{}, sig:{}, extra:[], saved:[], adj:{}, img:{}, duel:0};
     noCover.clear(); note = 'Datos borrados.';
   }
   save(); render();
@@ -2124,8 +2125,8 @@ function detail(id) {
   const x = get(id); if (!x) return;
   openId = x.id;
   const p = profile(x.k);
-  const near = ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r)).map(o => [o, o.g.filter(g => x.g.includes(g)).length]).filter(a => a[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]);
-  sheet.innerHTML = '<button class="close" data-close aria-label="Cerrar">✕</button><div class="top">' + art(x) + '<div><small>' + esc(by(x) || kindName(x.k)) + ' · ' + Number(x.y) + '</small><h2>' + esc(name(x)) + '</h2><p><b>' + esc(by(x)) + '</b></p><p class="about"></p><p>' + esc(why(x, p)) + '</p><p>' + x.g.map(esc).join(' · ') + '</p><a href="' + LINK[x.k] + E(x.t) + '" target="_blank" rel="noopener noreferrer">' + (x.k === 'B' ? 'Buscar el libro' : x.k === 'M' || x.k === 'P' ? 'Escuchar' : 'Dónde verlo') + '</a></div></div><div class="acts">' + ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : S.r[x.id] === a) + '">' + n + '</button>').join('') + '</div>' + shelf('Parecidos', near);
+  const near = ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r) && !(S.known || {})[o.id]).map(o => [o, o.g.filter(g => x.g.includes(g)).length]).filter(a => a[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]);
+  sheet.innerHTML = '<button class="close" data-close aria-label="Cerrar">✕</button><div class="top">' + art(x) + '<div><small>' + esc(by(x) || kindName(x.k)) + ' · ' + Number(x.y) + '</small><h2>' + esc(name(x)) + '</h2><p><b>' + esc(by(x)) + '</b></p><p class="about"></p><p>' + esc(why(x, p)) + '</p><p>' + x.g.map(esc).join(' · ') + '</p><a href="' + LINK[x.k] + E(x.t) + '" target="_blank" rel="noopener noreferrer">' + (x.k === 'B' ? 'Buscar el libro' : x.k === 'M' || x.k === 'P' ? 'Escuchar' : 'Dónde verlo') + '</a></div></div><div class="acts">' + ACTIONS.map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'save' ? S.saved.includes(x.id) : a === 'seen' ? !!(S.known || {})[x.id] : S.r[x.id] === a) + '">' + n + '</button>').join('') + '</div>' + shelf('Parecidos', near);
   if (!sheet.open) sheet.showModal();
   sheet.scrollTop = 0;
   about(x);
@@ -2197,7 +2198,7 @@ function context() {
 }
 function ranked(kind, p) {
   score.ctx = context();
-  const seen = {}, l = ofKind(kind).filter(x => !(x.id in S.r)).map(x => [x, score(x, p) + (x.id * 7 + new Date().getDate()) % 13 / 40]).sort((a, b) => b[1] - a[1]).map(a => a[0]);
+  const seen = {}, l = ofKind(kind).filter(x => !(x.id in S.r) && !(S.known || {})[x.id]).map(x => [x, score(x, p) + (x.id * 7 + new Date().getDate()) % 13 / 40]).sort((a, b) => b[1] - a[1]).map(a => a[0]);
   score.ctx = null;
   const first = [], rest = [];
   l.forEach(x => { const a = by(x); seen[a] = (seen[a] || 0) + 1; (a && seen[a] > 2 ? rest : first).push(x); });
@@ -2271,7 +2272,7 @@ render = function () {
   render3();
   if (view === 'Inicio') {
     const liked = Object.keys(S.r).filter(id => W[S.r[id]] > 0).map(get).filter(Boolean).slice(-2).reverse();
-    document.getElementById('view').insertAdjacentHTML('beforeend', liked.map(x => shelf('Porque te gustó ' + esc(name(x)), ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r)).map(o => [o, o.g.filter(g => x.g.includes(g)).length + (by(x) && by(o) === by(x) ? 5 : 0) + (o.v || 0) / 20]).filter(a => a[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 14).map(a => a[0]))).join(''));
+    document.getElementById('view').insertAdjacentHTML('beforeend', liked.map(x => shelf('Porque te gustó ' + esc(name(x)), ofKind(x.k).filter(o => o.id !== x.id && !(o.id in S.r) && !(S.known || {})[o.id]).map(o => [o, o.g.filter(g => x.g.includes(g)).length + (by(x) && by(o) === by(x) ? 5 : 0) + (o.v || 0) / 20]).filter(a => a[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 14).map(a => a[0]))).join(''));
     observeCovers(); fitArts();
   }
   needMeta();
@@ -2290,7 +2291,7 @@ function dailyPick(top) {
 }
 function feedback(x) {
   const r = S.r[x.id];
-  return '<p>¿Qué te parece la de hoy?</p><div class="acts">' + [['love','Me encanta'],['like','Me gusta'],['no','No es para mí'],['seen','Ya la conozco']].map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (r === a) + '">' + n + '</button>').join('') + '</div>' + (r ? '<p>Anotado. Lo tendré en cuenta para las próximas.</p>' : '');
+  return '<p>¿Qué te parece la de hoy?</p><div class="acts">' + [['love','Me encanta'],['like','Me gusta'],['no','No es para mí'],['seen','Ya la conozco']].map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (a === 'seen' ? !!(S.known || {})[x.id] : r === a) + '">' + n + '</button>').join('') + '</div>' + (r ? '<p>Anotado. Lo tendré en cuenta para las próximas.</p>' : '');
 }
 const DEEP = [
   ['soledad', /soledad|solitari|aislad|aislamiento|loneli|isolat/], ['memoria y pasado', /memoria|recuerdo|nostalgi|pasado|memory/],
@@ -2366,5 +2367,8 @@ document.addEventListener('click', e => {
   if ('restart' in b.dataset) { if (b.textContent !== 'Pulsa otra vez para borrar') b.textContent = 'Pulsa otra vez para borrar'; else restart(); return; }
   clearTimeout(timer); timer = setTimeout(enrich, 1200);
 });
+S.known = S.known || {};
+for (const id in S.r) if (S.r[id] === 'seen') { S.known[id] = 1; delete S.r[id]; }
+save();
 render();
 enrich();
