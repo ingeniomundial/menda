@@ -1537,7 +1537,7 @@ function profile(kind) {
   return p;
 }
 const fresh = (x, kind) => (kind === 'M' && x.y >= 2024) ? 1 : (x.id >= 100000 ? 0.5 : 0);
-const why = (x, p) => {
+let why = (x, p) => {
   const t = x.g.filter(g => p[g] > 0).sort((a, b) => p[b] - p[a]).slice(0, 2);
   if (!t.length) return '';
   return 'Porque tiras hacia ' + esc(t.join(' y ')) + '.';
@@ -2045,6 +2045,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
+  if ('restart' in d) return;
   if ('lb' in d) { const v = (document.getElementById('lbu') || {}).value || S.keys.lb; return importLetterboxd(v); }
   if ('sp' in d) { const v = (document.getElementById('spu') || {}).value || S.keys.spl; return importSpotify(v); }
   if ('yt' in d) { const v = (document.getElementById('ytu') || {}).value || S.keys.ytl; return importYouTube(v); }
@@ -2106,11 +2107,11 @@ render = function () {
   baseRender();
   if (view === 'Explorar') document.getElementById('q').insertAdjacentHTML('afterend', ' <button data-web>Buscar en internet</button>');
   if (view !== 'Inicio') return;
-  const p = profile(S.k), list = ranked(S.k, p), top = list.slice(0, 20), hero = top[new Date().getDate() % (top.length || 1)];
+  const p = profile(S.k), list = ranked(S.k, p), top = list.slice(0, 20), hero = dailyPick(top);
   const duel = document.querySelector('.duel');
   const keepDuel = duel && Object.keys(S.r).length < 10 ? '<h2>¿Cuál te llama más?</h2>' + duel.outerHTML + (pick == null ? '<p><button data-duel="no">Ninguno</button></p>' : '') : '';
   let h = chips();
-  if (hero) h += '<section class="hero">' + art(hero) + '<div><small>Hoy para ti · ' + esc(kindName(hero.k)) + '</small><h1>' + esc(name(hero)) + '</h1><p>' + esc(why(hero, p)) + '</p><button class="main" data-open="' + Number(hero.id) + '">Ver ficha</button> <button data-surprise>Sorpréndeme</button></div></section>';
+  if (hero) h += '<section class="hero">' + art(hero) + '<div><small>Hoy para ti · ' + esc(kindName(hero.k)) + '</small><h1>' + esc(name(hero)) + '</h1><p>' + esc(why(hero, p)) + '</p><button class="main" data-open="' + Number(hero.id) + '">Ver ficha</button> <button data-surprise>Sorpréndeme</button>' + feedback(hero) + '</div></section>';
   h += keepDuel;
   h += shelf('Recomendado', list.filter(x => x !== hero).slice(0, 14));
   h += shelf('Recién llegado', list.filter(x => x.id >= 100000).slice(-14).reverse());
@@ -2278,3 +2279,92 @@ render = function () {
 document.addEventListener('click', e => { if (e.target.closest('[data-new]')) { S.day = ''; progress('Buscando contenido nuevo…'); discover().then(() => progress('Listo: ' + S.extra.length + ' títulos añadidos.')); } });
 render();
 discover();
+
+/* ---------- v4: recomendación del día, temas de fondo y empezar de cero ---------- */
+function dailyPick(top) {
+  const d = new Date().toDateString(), prev = S.daily || {};
+  if (prev.d === d && get(prev.id)) return get(prev.id);
+  const x = top.find(o => o.id !== prev.id) || top[0];
+  if (x) { S.daily = {d, id: x.id}; save(); }
+  return x;
+}
+function feedback(x) {
+  const r = S.r[x.id];
+  return '<p>¿Qué te parece la de hoy?</p><div class="acts">' + [['love','Me encanta'],['like','Me gusta'],['no','No es para mí'],['seen','Ya la conozco']].map(([a, n]) => '<button data-a="' + a + '" data-id="' + Number(x.id) + '" aria-pressed="' + (r === a) + '">' + n + '</button>').join('') + '</div>' + (r ? '<p>Anotado. Lo tendré en cuenta para las próximas.</p>' : '');
+}
+const DEEP = [
+  ['soledad', /soledad|solitari|aislad|aislamiento|loneli|isolat/], ['memoria y pasado', /memoria|recuerdo|nostalgi|pasado|memory/],
+  ['duelo y pérdida', /duelo|pérdida|muerte de|viud|grief|loss/], ['culpa y redención', /culpa|redenci|remordimiento|guilt|redemption/],
+  ['poder y corrupción', /poder|corrupci|dictad|totalitar|régimen|corruption/], ['desigualdad', /desigual|pobreza|clase (social|obrera|alta)|precari|class differences|poverty/],
+  ['búsqueda de identidad', /identidad|quién es|sí mism|identity/], ['crecer', /adolescen|infancia|madurez|juventud|coming of age/],
+  ['lazos familiares', /familia|padre|madre|herman|family/], ['amor complicado', /amor|romance|desamor|pareja|love/],
+  ['obsesión', /obses|fanátic|obsess/], ['lo absurdo', /absurd|surreal|kafk/], ['control y tecnología', /vigilancia|algoritmo|inteligencia artificial|distop|surveillance|dystop/],
+  ['resistencia', /rebel|resistencia|revoluci|lucha|protesta|rebellion/], ['verdad y engaño', /mentira|engaño|manipula|verdad|secreto|conspira/],
+  ['naturaleza', /naturaleza|climátic|selva|océano|nature/], ['violencia y sus huellas', /violencia|asesin|guerra|trauma|murder|war/], ['el sentido de la vida', /existencia|sentido de la vida|filos|existential/]];
+S.deep = S.deep || {};
+let enriching = false;
+async function themesOf(x) {
+  const hint = {F:' película', S:' serie', D:' documental', M:' álbum ' + by(x), B:' libro ' + by(x), P:' podcast'}[x.k];
+  const d = await J('https://es.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=' + E(name(x) + hint) + '&prop=extracts&explaintext=1&exchars=1200');
+  const pg = Object.values((d.query && d.query.pages) || {})[0];
+  let text = pg && norm(pg.title).includes(norm(name(x))) ? pg.extract : '';
+  if (S.keys.tmdb && (x.k === 'F' || x.k === 'D')) {
+    const api = p => J('https://api.themoviedb.org/3/' + p + (p.includes('?') ? '&' : '?') + 'language=es-ES&api_key=' + E(S.keys.tmdb));
+    const m = (await api('search/movie?query=' + E(name(x)) + '&year=' + x.y)).results[0];
+    if (m) text += ' ' + m.overview + ' ' + (await api('movie/' + m.id + '/keywords')).keywords.map(k => k.name).join(' ');
+  }
+  text = text.toLowerCase();
+  return DEEP.filter(a => a[1].test(text)).map(a => a[0]).slice(0, 5);
+}
+async function enrich() {
+  if (enriching) return;
+  enriching = true;
+  const rated = Object.keys(S.r).map(get).filter(Boolean), p = profile('');
+  const todo = rated.concat(KINDS.concat('D').flatMap(k => ranked(k, p).slice(0, 15))).filter(x => !S.deep[x.id]).slice(0, 60);
+  for (const x of todo) {
+    try { S.deep[x.id] = await themesOf(x); } catch (e) {}
+    await wait(350);
+  }
+  enriching = false; save();
+  if (todo.length && !sheet.open && (view === 'Inicio' || view === 'Mi gusto')) { const y = scrollY; render(); scrollTo(0, y); }
+}
+const context3 = context;
+context = function () {
+  const c = context3(); c.deep = {};
+  for (const id in S.r) (S.deep[id] || []).forEach(t => c.deep[t] = (c.deep[t] || 0) + (W[S.r[id]] || 0));
+  return c;
+};
+const score3 = score;
+score = function (x, p) {
+  const c = score.ctx || context(), t = S.deep[x.id] || [];
+  return score3(x, p) + Math.max(-3, Math.min(4, t.reduce((n, g) => n + (c.deep[g] || 0), 0) / Math.sqrt(t.length || 1) * 0.7));
+};
+const why3 = why;
+why = (x, p) => {
+  let best = null, shared = [];
+  for (const id in S.r) {
+    if (+id === x.id || !(W[S.r[id]] > 0)) continue;
+    const both = (S.deep[x.id] || []).filter(t => (S.deep[id] || []).includes(t)), o = get(id);
+    if (o && both.length + (o.k !== x.k ? 0.5 : 0) > shared.length + (best && best.k !== x.k ? 0.5 : 0) && both.length) { best = o; shared = both; }
+  }
+  return best ? 'Conecta con ' + name(best) + ' (' + kindName(best.k).toLowerCase() + '): en ambos aparece ' + shared.slice(0, 2).join(' y ') + '.' : why3(x, p);
+};
+function restart() {
+  S = {...S, r:{}, saved:[], adj:{}, sig:{}, artists:[], daily:null, duel:0, keys: {tmdb: S.keys.tmdb || ''}};
+  pick = null; save(); view = 'Inicio'; render(); scrollTo(0, 0);
+}
+const render4 = render;
+render = function () {
+  render4();
+  if (view !== 'Mi gusto') return;
+  const top = Object.entries(context().deep).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  document.getElementById('view').insertAdjacentHTML('beforeend', '<h2>Lo que hay debajo</h2>' + (top.length ? top.map(([t]) => '<p><b>' + esc(t) + '</b>: ' + Object.keys(S.r).filter(id => W[S.r[id]] > 0 && (S.deep[id] || []).includes(t)).map(get).filter(Boolean).slice(0, 4).map(o => esc(name(o)) + ' (' + kindName(o.k).toLowerCase() + ')').join(', ') + '</p>').join('') : '<p>Valora varias cosas y aquí aparecerán los temas que las unen.</p>') + '<h2>Empezar de cero</h2><p>Borra valoraciones, guardados e importaciones. Se conservan el catálogo y tu clave de TMDB.</p><button data-restart>Olvidar todo sobre mí</button>');
+};
+let timer;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('restart' in b.dataset) { if (b.textContent !== 'Pulsa otra vez para borrar') b.textContent = 'Pulsa otra vez para borrar'; else restart(); return; }
+  clearTimeout(timer); timer = setTimeout(enrich, 1200);
+});
+render();
+enrich();
