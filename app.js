@@ -2283,10 +2283,13 @@ discover();
 
 /* ---------- v4: recomendación del día, temas de fondo y empezar de cero ---------- */
 function dailyPick(top) {
-  const d = new Date().toDateString(), prev = S.daily || {};
-  if (prev.d === d && get(prev.id)) return get(prev.id);
-  const x = top.find(o => o.id !== prev.id) || top[0];
-  if (x) { S.daily = {d, id: x.id}; save(); }
+  const d = new Date().toDateString(), key = S.k || 'todo';
+  if (!S.daily || !S.daily.ids) S.daily = {d, ids: {}, prev: {}};
+  if (S.daily.d !== d) S.daily = {d, ids: {}, prev: S.daily.ids};
+  const saved = get(S.daily.ids[key]);
+  if (saved && (!S.k || saved.k === S.k)) return saved;
+  const x = top.find(o => o.id !== (S.daily.prev || {})[key]) || top[0];
+  if (x) { S.daily.ids[key] = x.id; save(); }
   return x;
 }
 function feedback(x) {
